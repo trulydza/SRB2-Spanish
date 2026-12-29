@@ -118,7 +118,7 @@ struct leveltr_s {
 };
 
 static const struct leveltr_s leveltr_table[] = {
-	{"Techno Hill", "Parque Industrial"},
+	{"Techno Hill", "Base Industrial"},
 	{"Deep Sea", "Mar Profundo"},
 	{"Castle Eggman", "Castillo de Eggman"},
 	{"Arid Canyon", "Ca\xF1\xF3n \xC1rido"},
