@@ -292,9 +292,9 @@ static void Got_AddPlayer(UINT8 **p, INT32 playernum)
 		char joinmsg[256];
 
 		if (rejoined)
-			strcpy(joinmsg, M_GetText("\x82*%s has rejoined the game (player %d)"));
+			strcpy(joinmsg, M_GetText("\x82*%s se reuni\xF3 a la partida (jugador %d)"));
 		else
-			strcpy(joinmsg, M_GetText("\x82*%s has joined the game (player %d)"));
+			strcpy(joinmsg, M_GetText("\x82*%s se uni\xF3 a la partida (jugador %d)"));
 		strcpy(joinmsg, va(joinmsg, player_names[newplayernum], newplayernum));
 
 		// Merge join notification + IP to avoid clogging console/chat
@@ -427,15 +427,15 @@ static void Got_KickCmd(UINT8 **p, INT32 playernum)
 	{
 		case KICK_MSG_GO_AWAY:
 			if (!players[pnum].quittime)
-				HU_AddChatText(va("\x82*%s has been kicked (No reason given)", player_names[pnum]), false);
+				HU_AddChatText(va("\x82*%s fue expulsado (sin motivo)", player_names[pnum]), false);
 			kickreason = KR_KICK;
 			break;
 		case KICK_MSG_PING_HIGH:
-			HU_AddChatText(va("\x82*%s left the game (Broke ping limit)", player_names[pnum]), false);
+			HU_AddChatText(va("\x82*%s sali\xF3 de la partida (l\xEDmite de ping superado)", player_names[pnum]), false);
 			kickreason = KR_PINGLIMIT;
 			break;
 		case KICK_MSG_CON_FAIL:
-			HU_AddChatText(va("\x82*%s left the game (Synch failure)", player_names[pnum]), false);
+			HU_AddChatText(va("\x82*%s sali\xF3 de la partida (fallo de sincronizaci\xF3n)", player_names[pnum]), false);
 			kickreason = KR_SYNCH;
 
 			if (M_CheckParm("-consisdump")) // Helps debugging some problems
@@ -470,30 +470,30 @@ static void Got_KickCmd(UINT8 **p, INT32 playernum)
 			}
 			break;
 		case KICK_MSG_TIMEOUT:
-			HU_AddChatText(va("\x82*%s left the game (Connection timeout)", player_names[pnum]), false);
+			HU_AddChatText(va("\x82*%s sali\xF3 de la partida (tiempo de espera agotado)", player_names[pnum]), false);
 			kickreason = KR_TIMEOUT;
 			break;
 		case KICK_MSG_PLAYER_QUIT:
 			if (netgame && !players[pnum].quittime) // not splitscreen/bots or soulless body
-				HU_AddChatText(va("\x82*%s left the game", player_names[pnum]), false);
+				HU_AddChatText(va("\x82*%s sali\xF3 de la partida", player_names[pnum]), false);
 			kickreason = KR_LEAVE;
 			break;
 		case KICK_MSG_BANNED:
-			HU_AddChatText(va("\x82*%s has been banned (No reason given)", player_names[pnum]), false);
+			HU_AddChatText(va("\x82*%s fue baneado (sin motivo)", player_names[pnum]), false);
 			kickreason = KR_BAN;
 			break;
 		case KICK_MSG_CUSTOM_KICK:
 			READSTRINGN(*p, reason, MAX_REASONLENGTH+1);
-			HU_AddChatText(va("\x82*%s has been kicked (%s)", player_names[pnum], reason), false);
+			HU_AddChatText(va("\x82*%s fue expulsado (%s)", player_names[pnum], reason), false);
 			kickreason = KR_KICK;
 			break;
 		case KICK_MSG_CUSTOM_BAN:
 			READSTRINGN(*p, reason, MAX_REASONLENGTH+1);
-			HU_AddChatText(va("\x82*%s has been banned (%s)", player_names[pnum], reason), false);
+			HU_AddChatText(va("\x82*%s fue baneado (%s)", player_names[pnum], reason), false);
 			kickreason = KR_BAN;
 			break;
 		case KICK_MSG_IDLE:
-			HU_AddChatText(va("\x82*%s has left the game (Inactive for too long)", player_names[pnum]), false);
+			HU_AddChatText(va("\x82*%s sali\xF3 de la partida (inactivo demasiado tiempo)", player_names[pnum]), false);
 			kickreason = KR_TIMEOUT;
 			break;
 	}

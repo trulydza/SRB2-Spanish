@@ -1253,7 +1253,7 @@ static void ST_drawInput(void)
 		}
 	}
 	if (!demosynced) // should always be last, so it doesn't push anything else around
-		V_DrawThinString(x, y, hudinfo[HUD_INPUT].f|((leveltime & 4) ? V_YELLOWMAP : V_REDMAP), "BAD DEMO!!");
+		V_DrawThinString(x, y, hudinfo[HUD_INPUT].f|((leveltime & 4) ? V_YELLOWMAP : V_REDMAP), "\xA1""DEMO INV\xC1LIDA!");
 }
 
 static boolean lt_active = false;
@@ -2326,9 +2326,9 @@ static void ST_drawTextHUD(void)
 		INT32 respawntime = cv_respawntime.value - stplyr->deadtimer/TICRATE;
 
 		if (respawntime > 0 && !stplyr->spectator)
-			textHUDdraw(va(M_GetText("Respawn in %d..."), respawntime))
+			textHUDdraw(va(M_GetText("Reapareces en %d..."), respawntime))
 		else
-			textHUDdraw(M_GetText("\x82""JUMP:""\x80 Respawn"))
+			textHUDdraw(M_GetText("\x82""SALTO:""\x80 Reaparecer"))
 	}
 	else if (stplyr->spectator && (!G_CoopGametype() || stplyr->playerstate == PST_LIVE))
 	{
@@ -2338,11 +2338,11 @@ static void ST_drawTextHUD(void)
 			donef12 = true;
 		}
 
-		textHUDdraw(M_GetText("\x82""JUMP:""\x80 Rise"))
-		textHUDdraw(M_GetText("\x82""SPIN:""\x80 Lower"))
+		textHUDdraw(M_GetText("\x82""SALTO:""\x80 Subir"))
+		textHUDdraw(M_GetText("\x82""GIRO:""\x80 Bajar"))
 
 		if (G_IsSpecialStage(gamemap))
-			textHUDdraw(M_GetText("\x82""Wait for the stage to end..."))
+			textHUDdraw(M_GetText("\x82""Espera a que termine la fase..."))
 		else if (G_PlatformGametype())
 		{
 			if (G_GametypeUsesCoopLives())
@@ -2365,16 +2365,16 @@ static void ST_drawTextHUD(void)
 						}
 
 					if (i != MAXPLAYERS)
-						textHUDdraw(M_GetText("You'll steal a life on respawn..."))
+						textHUDdraw(M_GetText("Robar\xE1s una vida al reaparecer..."))
 					else
-						textHUDdraw(M_GetText("Wait to respawn..."))
+						textHUDdraw(M_GetText("Espera para reaparecer..."))
 				}
 				else
-					textHUDdraw(M_GetText("Wait to respawn..."))
+					textHUDdraw(M_GetText("Espera para reaparecer..."))
 			}
 		}
 		else if (G_GametypeHasSpectators())
-			textHUDdraw(M_GetText("\x82""FIRE:""\x80 Enter game"))
+			textHUDdraw(M_GetText("\x82""FUEGO:""\x80 Entrar"))
 	}
 
 	if (G_CoopGametype() && (!stplyr->spectator || (!(maptol & TOL_NIGHTS) && G_IsSpecialStage(gamemap))) && (stplyr->exiting || (stplyr->pflags & PF_FINISHED)))
@@ -2412,7 +2412,7 @@ static void ST_drawTextHUD(void)
 					donef12 = true;
 				}
 				total -= exiting;
-				textHUDdraw(va(M_GetText("%d player%s remaining"), total, ((total == 1) ? "" : "s")))
+				textHUDdraw(va(M_GetText("%d jugador%s restante%s"), total, ((total == 1) ? "" : "es"), ((total == 1) ? "" : "s")))
 			}
 		}
 	}
@@ -2423,13 +2423,13 @@ static void ST_drawTextHUD(void)
 			if (stplyr->pflags & PF_TAGIT)
 			{
 				if (gametyperules & GTR_BLINDFOLDED)
-					textHUDdraw(M_GetText("\x82""You are blindfolded!"))
-				textHUDdraw(M_GetText("Waiting for players to hide..."))
+					textHUDdraw(M_GetText("\x82""\xA1Tienes los ojos vendados!"))
+				textHUDdraw(M_GetText("Esperando a que se escondan..."))
 			}
 			else if (gametyperules & GTR_HIDEFROZEN)
-				textHUDdraw(M_GetText("Hide before time runs out!"))
+				textHUDdraw(M_GetText("\xA1""Esc\xF3ndete antes de que acabe el tiempo!"))
 			else
-				textHUDdraw(M_GetText("Flee before you are hunted!"))
+				textHUDdraw(M_GetText("\xA1Huye antes de que te atrapen!"))
 		}
 		else if ((gametyperules & GTR_HIDEFROZEN) && !(stplyr->pflags & PF_TAGIT))
 		{
@@ -2438,7 +2438,7 @@ static void ST_drawTextHUD(void)
 				textHUDdraw(M_GetText("\x82""PUNTO DE VISTA:""\x80 Cambiar vista"))
 				donef12 = true;
 			}
-			textHUDdraw(M_GetText("You cannot move while hiding."))
+			textHUDdraw(M_GetText("No puedes moverte mientras te escondes."))
 		}
 	}
 
@@ -2812,7 +2812,7 @@ static void ST_overlayDrawer(void)
 			strlcpy(name, player_names[stplyr-players], 13);
 
 			// Show name of player being displayed
-			V_DrawCenteredString((BASEVIDWIDTH/6), BASEVIDHEIGHT-80, 0, M_GetText("Viewpoint:"));
+			V_DrawCenteredString((BASEVIDWIDTH/6), BASEVIDHEIGHT-80, 0, M_GetText("Vista:"));
 			V_DrawCenteredString((BASEVIDWIDTH/6), BASEVIDHEIGHT-64, V_ALLOWLOWERCASE, name);
 		}
 

@@ -1384,7 +1384,7 @@ void P_DoSuperTransformation(player_t *player, boolean giverings)
 	{
 		HU_SetCEchoFlags(0);
 		HU_SetCEchoDuration(5);
-		HU_DoCEcho(va("%s\\is now super.\\\\\\\\", player_names[player-players]));
+		HU_DoCEcho(va("%s\\ahora es s\xFAper.\\\\\\\\", player_names[player-players]));
 	}
 
 	P_PlayerFlagBurst(player, false);
@@ -1425,7 +1425,7 @@ void P_DoSuperDetransformation(player_t *player)
 		S_StartSound(NULL, sfx_s3k66); //let all players hear it.
 		HU_SetCEchoFlags(0);
 		HU_SetCEchoDuration(5);
-		HU_DoCEcho(va("%s\\is no longer super.\\\\\\\\", player_names[player-players]));
+		HU_DoCEcho(va("%s\\ya no es s\xFAper.\\\\\\\\", player_names[player-players]));
 	}
 
 	// Resume normal music if you're the console player
@@ -2273,7 +2273,7 @@ void P_DoPlayerFinish(player_t *player)
 	P_GiveFinishFlags(player);
 
 	if (netgame)
-		CONS_Printf(M_GetText("%s has completed the level.\n"), player_names[player-players]);
+		CONS_Printf(M_GetText("%s ha completado el nivel.\n"), player_names[player-players]);
 
 	player->powers[pw_underwater] = 0;
 	player->powers[pw_spacetime] = 0;
@@ -4425,7 +4425,7 @@ static void P_DoSuperStuff(player_t *player)
 			{
 				HU_SetCEchoFlags(0);
 				HU_SetCEchoDuration(5);
-				HU_DoCEcho(va("%s\\is no longer super.\\\\\\\\", player_names[player-players]));
+				HU_DoCEcho(va("%s\\ya no es s\xFAper.\\\\\\\\", player_names[player-players]));
 			}
 			return;
 		}
@@ -9131,7 +9131,7 @@ static void P_NukeAllPlayers(player_t *player)
 		P_DamageMobj(players[i].mo, player->mo, player->mo, 1, 0);
 	}
 
-	CONS_Printf(M_GetText("%s caused a world of pain.\n"), player_names[player-players]);
+	CONS_Printf(M_GetText("%s caus\xF3 un mundo de dolor.\n"), player_names[player-players]);
 
 	return;
 }
@@ -10631,7 +10631,7 @@ boolean P_SpectatorJoinGame(player_t *player)
 	if (!G_CoopGametype() && !cv_allowteamchange.value)
 	{
 		if (P_IsLocalPlayer(player))
-			CONS_Printf(M_GetText("Server does not allow team change.\n"));
+			CONS_Printf(M_GetText("El servidor no permite cambiar de equipo.\n"));
 		player->powers[pw_flashing] += 2*TICRATE; //to prevent message spam.
 	}
 
@@ -10687,9 +10687,9 @@ boolean P_SpectatorJoinGame(player_t *player)
 		}
 
 		if (changeto == 1)
-			CONS_Printf(M_GetText("%s switched to the %c%s%c.\n"), player_names[player-players], '\x85', M_GetText("Red team"), '\x80');
+			CONS_Printf(M_GetText("%s se cambi\xF3 al %c%s%c.\n"), player_names[player-players], '\x85', M_GetText("equipo rojo"), '\x80');
 		else if (changeto == 2)
-			CONS_Printf(M_GetText("%s switched to the %c%s%c.\n"), player_names[player-players], '\x84', M_GetText("Blue team"), '\x80');
+			CONS_Printf(M_GetText("%s se cambi\xF3 al %c%s%c.\n"), player_names[player-players], '\x84', M_GetText("equipo azul"), '\x80');
 
 		return true; // no more player->mo, cannot continue.
 	}
@@ -10715,7 +10715,7 @@ boolean P_SpectatorJoinGame(player_t *player)
 				//Make joining players "it" after hidetime.
 				if (leveltime > (hidetime * TICRATE))
 				{
-					CONS_Printf(M_GetText("%s is now IT!\n"), player_names[player-players]); // Tell everyone who is it!
+					CONS_Printf(M_GetText("\xA1%s ahora la trae!\n"), player_names[player-players]); // Tell everyone who is it!
 					player->pflags |= PF_TAGIT;
 				}
 
@@ -10732,13 +10732,13 @@ boolean P_SpectatorJoinGame(player_t *player)
 			}
 
 			if (!G_CoopGametype())
-				CONS_Printf(M_GetText("%s entered the game.\n"), player_names[player-players]);
+				CONS_Printf(M_GetText("%s entr\xF3 en la partida.\n"), player_names[player-players]);
 			return true; // no more player->mo, cannot continue.
 		}
 		else
 		{
 			if (P_IsLocalPlayer(player))
-				CONS_Printf(M_GetText("You must wait until next round to enter the game.\n"));
+				CONS_Printf(M_GetText("Debes esperar hasta la pr\xF3xima ronda para entrar.\n"));
 			player->powers[pw_flashing] += 2*TICRATE; //to prevent message spam.
 		}
 	}
@@ -11815,7 +11815,7 @@ void P_PlayerThink(player_t *player)
 		else if (countdown == 1 && !player->exiting && player->lives > 0)
 		{
 			if (netgame && player->mo->health > 0)
-				CONS_Printf(M_GetText("%s ran out of time.\n"), player_names[player-players]);
+				CONS_Printf(M_GetText("%s se qued\xF3 sin tiempo.\n"), player_names[player-players]);
 
 			player->pflags |= PF_GAMETYPEOVER;
 

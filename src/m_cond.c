@@ -277,7 +277,7 @@ UINT8 M_UpdateUnlockablesAndExtraEmblems(gamedata_t *data)
 			continue;
 		if ((data->extraCollected[i] = M_Achieved(extraemblems[i].conditionset - 1, data)) != false)
 		{
-			strcat(cechoText, va(M_GetText("Got \"%s\" emblem!\\"), extraemblems[i].name));
+			strcat(cechoText, va(M_GetText("\xA1Obtuviste el emblema \"%s\"!\\"), extraemblems[i].name));
 			++cechoLines;
 		}
 	}

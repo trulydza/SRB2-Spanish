@@ -893,12 +893,12 @@ void P_TouchSpecialThing(mobj_t *special, mobj_t *toucher, boolean heightcheck)
 
 				if (special->type == MT_REDFLAG)
 				{
-					flagtext = M_GetText("Red flag");
+					flagtext = M_GetText("bandera roja");
 					flagcolor = '\x85';
 				}
 				else
 				{
-					flagtext = M_GetText("Blue flag");
+					flagtext = M_GetText("bandera azul");
 					flagcolor = '\x84';
 				}
 				snprintf(plname, sizeof(plname), "%s%s%s",
@@ -918,7 +918,7 @@ void P_TouchSpecialThing(mobj_t *special, mobj_t *toucher, boolean heightcheck)
 
 						if (!P_PlayerTouchingSectorSpecialFlag(player, specialflag))
 						{
-							CONS_Printf(M_GetText("%s returned the %c%s%c to base.\n"), plname, flagcolor, flagtext, 0x80);
+							CONS_Printf(M_GetText("%s devolvi\xF3 la %c%s%c a la base.\n"), plname, flagcolor, flagtext, 0x80);
 
 							// The fuse code plays this sound effect
 							//if (players[consoleplayer].ctfteam == player->ctfteam)
@@ -935,7 +935,7 @@ void P_TouchSpecialThing(mobj_t *special, mobj_t *toucher, boolean heightcheck)
 						return;
 
 					player->gotflag |= flagflag;
-					CONS_Printf(M_GetText("%s picked up the %c%s%c!\n"), plname, flagcolor, flagtext, 0x80);
+					CONS_Printf(M_GetText("\xA1%s tom\xF3 la %c%s%c!\n"), plname, flagcolor, flagtext, 0x80);
 					(*flagmobj) = NULL;
 					// code for dealing with abilities is handled elsewhere now
 					break;
@@ -1306,7 +1306,7 @@ void P_TouchSpecialThing(mobj_t *special, mobj_t *toucher, boolean heightcheck)
 			{
 				HU_SetCEchoFlags(V_AUTOFADEOUT);
 				HU_SetCEchoDuration(4);
-				HU_DoCEcho(M_GetText("\\\\\\\\\\\\\\\\Super Paraloop"));
+				HU_DoCEcho(M_GetText("\\\\\\\\\\\\\\\\S\xFAper Paraloop"));
 			}
 			break;
 		case MT_NIGHTSDRILLREFILL:
@@ -2103,73 +2103,73 @@ static void P_HitDeathMessages(player_t *player, mobj_t *inflictor, mobj_t *sour
 
 			if (inflictor->flags & MF_PUSHABLE)
 			{
-				str = M_GetText("%s%s's playtime with heavy objects %s %s.\n");
+				str = M_GetText("Los objetos pesados de %s%s %s a %s.\n");
 			}
 			else switch (inflictor->type)
 			{
 				case MT_PLAYER:
 					if (damagetype == DMG_NUKE) // SH_ARMAGEDDON, armageddon shield
-						str = M_GetText("%s%s's armageddon blast %s %s.\n");
+						str = M_GetText("La explosi\xF3n armaged\xF3n de %s%s %s a %s.\n");
 					else if ((inflictor->player->powers[pw_shield] & SH_NOSTACK) == SH_ELEMENTAL && (inflictor->player->pflags & PF_SHIELDABILITY))
-						str = M_GetText("%s%s's elemental stomp %s %s.\n");
+						str = M_GetText("El pisot\xF3n elemental de %s%s %s a %s.\n");
 					else if (inflictor->player->powers[pw_invulnerability])
-						str = M_GetText("%s%s's invincibility aura %s %s.\n");
+						str = M_GetText("El aura de invencibilidad de %s%s %s a %s.\n");
 					else if (inflictor->player->powers[pw_super])
-						str = M_GetText("%s%s's super aura %s %s.\n");
+						str = M_GetText("El s\xFAper aura de %s%s %s a %s.\n");
 					else
-						str = M_GetText("%s%s's tagging hand %s %s.\n");
+						str = M_GetText("La mano de %s%s %s a %s.\n");
 					break;
 				case MT_SPINFIRE:
-					str = M_GetText("%s%s's elemental fire trail %s %s.\n");
+					str = M_GetText("El rastro de fuego de %s%s %s a %s.\n");
 					break;
 				case MT_THROWNBOUNCE:
-					str = M_GetText("%s%s's bounce ring %s %s.\n");
+					str = M_GetText("El anillo rebote de %s%s %s a %s.\n");
 					break;
 				case MT_THROWNINFINITY:
-					str = M_GetText("%s%s's infinity ring %s %s.\n");
+					str = M_GetText("El anillo infinito de %s%s %s a %s.\n");
 					break;
 				case MT_THROWNAUTOMATIC:
-					str = M_GetText("%s%s's automatic ring %s %s.\n");
+					str = M_GetText("El anillo autom\xE1tico de %s%s %s a %s.\n");
 					break;
 				case MT_THROWNSCATTER:
-					str = M_GetText("%s%s's scatter ring %s %s.\n");
+					str = M_GetText("El anillo de dispersi\xF3n de %s%s %s a %s.\n");
 					break;
 				// TODO: For next two, figure out how to determine if it was a direct hit or splash damage. -SH
 				case MT_THROWNEXPLOSION:
-					str = M_GetText("%s%s's explosion ring %s %s.\n");
+					str = M_GetText("El anillo explosivo de %s%s %s a %s.\n");
 					break;
 				case MT_THROWNGRENADE:
-					str = M_GetText("%s%s's grenade ring %s %s.\n");
+					str = M_GetText("El anillo granada de %s%s %s a %s.\n");
 					break;
 				case MT_REDRING:
 					if (inflictor->flags2 & MF2_RAILRING)
-						str = M_GetText("%s%s's rail ring %s %s.\n");
+						str = M_GetText("El anillo riel de %s%s %s a %s.\n");
 					else
-						str = M_GetText("%s%s's thrown ring %s %s.\n");
+						str = M_GetText("El anillo lanzado de %s%s %s a %s.\n");
 					break;
 				default:
-					str = M_GetText("%s%s %s %s.\n");
+					str = M_GetText("%s%s %s a %s.\n");
 					break;
 			}
 
 			CONS_Printf(str,
-				deadsource ? M_GetText("The late ") : "",
+				deadsource ? M_GetText("(difunto) ") : "",
 				sourcename,
-				deadtarget ? M_GetText("killed") : M_GetText("hit"),
+				deadtarget ? M_GetText("mat\xF3") : M_GetText("golpe\xF3"),
 				targetname);
 			return;
 		}
 		else switch (source->type)
 		{
 			case MT_EGGMAN_ICON:
-				str = M_GetText("%s was %s by Eggman's nefarious TV magic.\n");
+				str = M_GetText("%s fue %s por la magia malvada de Eggman.\n");
 				break;
 			case MT_SPIKE:
 			case MT_WALLSPIKE:
-				str = M_GetText("%s was %s by spikes.\n");
+				str = M_GetText("%s fue %s por pinchos.\n");
 				break;
 			default:
-				str = M_GetText("%s was %s by an environmental hazard.\n");
+				str = M_GetText("%s fue %s por un peligro ambiental.\n");
 				break;
 		}
 	}
@@ -2179,49 +2179,49 @@ static void P_HitDeathMessages(player_t *player, mobj_t *inflictor, mobj_t *sour
 		switch (damagetype)
 		{
 			case DMG_WATER:
-				str = M_GetText("%s was %s by dangerous water.\n");
+				str = M_GetText("%s fue %s por agua peligrosa.\n");
 				break;
 			case DMG_FIRE:
-				str = M_GetText("%s was %s by molten lava.\n");
+				str = M_GetText("%s fue %s por lava fundida.\n");
 				break;
 			case DMG_ELECTRIC:
-				str = M_GetText("%s was %s by electricity.\n");
+				str = M_GetText("%s fue %s por electricidad.\n");
 				break;
 			case DMG_SPIKE:
-				str = M_GetText("%s was %s by spikes.\n");
+				str = M_GetText("%s fue %s por pinchos.\n");
 				break;
 			case DMG_DROWNED:
 				deathonly = true;
-				str = M_GetText("%s drowned.\n");
+				str = M_GetText("%s se ahog\xF3.\n");
 				break;
 			case DMG_CRUSHED:
 				deathonly = true;
-				str = M_GetText("%s was crushed.\n");
+				str = M_GetText("%s fue aplastado.\n");
 				break;
 			case DMG_DEATHPIT:
 				if (deadtarget)
 				{
 					deathonly = true;
-					str = M_GetText("%s fell into a bottomless pit.\n");
+					str = M_GetText("%s cay\xF3 en un abismo.\n");
 				}
 				break;
 			case DMG_SPACEDROWN:
 				if (deadtarget)
 				{
 					deathonly = true;
-					str = M_GetText("%s asphyxiated in space.\n");
+					str = M_GetText("%s se asfixi\xF3 en el espacio.\n");
 				}
 				break;
 			default:
 				if (deadtarget)
 				{
 					deathonly = true;
-					str = M_GetText("%s died.\n");
+					str = M_GetText("%s muri\xF3.\n");
 				}
 				break;
 		}
 		if (!str)
-			str = M_GetText("%s was %s by an environmental hazard.\n");
+			str = M_GetText("%s fue %s por un peligro ambiental.\n");
 	}
 
 	if (!str) // Should not happen! Unless we missed catching something above.
@@ -2234,7 +2234,7 @@ static void P_HitDeathMessages(player_t *player, mobj_t *inflictor, mobj_t *sour
 		CONS_Printf(str, targetname);
 	}
 	else
-		CONS_Printf(str, targetname, deadtarget ? M_GetText("killed") : M_GetText("hit"));
+		CONS_Printf(str, targetname, deadtarget ? M_GetText("eliminado") : M_GetText("golpeado"));
 }
 
 /** Checks if the level timer is over the timelimit and the round should end,
@@ -2276,7 +2276,7 @@ void P_CheckTimeLimit(void)
 				 || (players[i].pflags & PF_GAMETYPEOVER) || (players[i].pflags & PF_TAGIT))
 					continue;
 
-				CONS_Printf(M_GetText("%s received double points for surviving the round.\n"), player_names[i]);
+				CONS_Printf(M_GetText("%s recibi\xF3 doble puntaje por sobrevivir la ronda.\n"), player_names[i]);
 				P_AddPlayerScore(&players[i], players[i].score);
 			}
 		}
@@ -2433,7 +2433,7 @@ void P_CheckSurvivors(void)
 		// Exception for hide and seek. If a round has started and the IT player leaves, end the round.
 		if ((gametyperules & GTR_HIDEFROZEN) && (leveltime >= (hidetime * TICRATE)))
 		{
-			CONS_Printf(M_GetText("The IT player has left the game.\n"));
+			CONS_Printf(M_GetText("El jugador que la trae sali\xF3 de la partida.\n"));
 			if (server)
 				SendNetXCmd(XD_EXITLEVEL, NULL, 0);
 
@@ -2444,7 +2444,7 @@ void P_CheckSurvivors(void)
 		{
 			INT32 newtagger = survivorarray[P_RandomKey(survivors)];
 
-			CONS_Printf(M_GetText("%s is now IT!\n"), player_names[newtagger]); // Tell everyone who is it!
+			CONS_Printf(M_GetText("\xA1%s ahora la trae!\n"), player_names[newtagger]); // Tell everyone who is it!
 			players[newtagger].pflags |= PF_TAGIT;
 
 			survivors--; //Get rid of the guy we just made IT.
@@ -2453,7 +2453,7 @@ void P_CheckSurvivors(void)
 			//If there is only one guy waiting on the game to fill or spectators to enter game, don't bother.
 			if (!survivors && (D_NumPlayers() - spectators) > 1)
 			{
-				CONS_Printf(M_GetText("All players have been tagged!\n"));
+				CONS_Printf(M_GetText("\xA1Todos los jugadores fueron atrapados!\n"));
 				if (server)
 					SendNetXCmd(XD_EXITLEVEL, NULL, 0);
 			}
@@ -2465,7 +2465,7 @@ void P_CheckSurvivors(void)
 		//Unless it is one player waiting on a game, end the round.
 		if ((D_NumPlayers() - spectators) > 1)
 		{
-			CONS_Printf(M_GetText("There are no players able to become IT.\n"));
+			CONS_Printf(M_GetText("No hay jugadores disponibles para traerla.\n"));
 			if (server)
 				SendNetXCmd(XD_EXITLEVEL, NULL, 0);
 		}
@@ -2477,7 +2477,7 @@ void P_CheckSurvivors(void)
 	//Except when the tagger is by himself and the rest of the game are spectators.
 	if (!survivors && (D_NumPlayers() - spectators) > 1)
 	{
-		CONS_Printf(M_GetText("All players have been tagged!\n"));
+		CONS_Printf(M_GetText("\xA1Todos los jugadores fueron atrapados!\n"));
 		if (server)
 			SendNetXCmd(XD_EXITLEVEL, NULL, 0);
 	}
@@ -2680,7 +2680,7 @@ void P_KillMobj(mobj_t *target, mobj_t *inflictor, mobj_t *source, UINT8 damaget
 			{
 				HU_SetCEchoFlags(0);
 				HU_SetCEchoDuration(5);
-				HU_DoCEcho(va("%s\\is no longer super.\\\\\\\\", player_names[target->player-players]));
+				HU_DoCEcho(va("%s\\ya no es s\xFAper.\\\\\\\\", player_names[target->player-players]));
 			}
 		}
 
@@ -2757,7 +2757,7 @@ void P_KillMobj(mobj_t *target, mobj_t *inflictor, mobj_t *source, UINT8 damaget
 				if (!(gametyperules & GTR_HIDEFROZEN))//suiciding in survivor makes you IT.
 				{
 					target->player->pflags |= PF_TAGIT;
-					CONS_Printf(M_GetText("%s is now IT!\n"), player_names[target->player-players]); // Tell everyone who is it!
+					CONS_Printf(M_GetText("\xA1%s ahora la trae!\n"), player_names[target->player-players]); // Tell everyone who is it!
 					P_CheckSurvivors();
 				}
 				else
@@ -2775,7 +2775,7 @@ void P_KillMobj(mobj_t *target, mobj_t *inflictor, mobj_t *source, UINT8 damaget
 						}
 
 						target->player->pflags |= PF_GAMETYPEOVER;
-						CONS_Printf(M_GetText("%s was found!\n"), player_names[target->player-players]);
+						CONS_Printf(M_GetText("\xA1%s fue encontrado!\n"), player_names[target->player-players]);
 						P_CheckSurvivors();
 					}
 				}
@@ -3271,12 +3271,12 @@ static boolean P_TagDamage(mobj_t *target, mobj_t *inflictor, mobj_t *source, IN
 		if (!(gametyperules & GTR_HIDEFROZEN)) //survivor
 		{
 			player->pflags |= PF_TAGIT; //in survivor, the player becomes IT and helps hunt down the survivors.
-			CONS_Printf(M_GetText("%s is now IT!\n"), player_names[player-players]); // Tell everyone who is it!
+			CONS_Printf(M_GetText("\xA1%s ahora la trae!\n"), player_names[player-players]); // Tell everyone who is it!
 		}
 		else
 		{
 			player->pflags |= PF_GAMETYPEOVER; //in hide and seek, the player is tagged and stays stationary.
-			CONS_Printf(M_GetText("%s was found!\n"), player_names[player-players]); // Tell everyone who is it!
+			CONS_Printf(M_GetText("\xA1%s fue encontrado!\n"), player_names[player-players]); // Tell everyone who is it!
 		}
 
 		//checks if tagger has tagged all players, if so, end round early.
@@ -3433,7 +3433,7 @@ static void P_KillPlayer(player_t *player, mobj_t *source, INT32 damage)
 		S_StartSound(NULL, sfx_s3k66); //let all players hear it.
 		HU_SetCEchoFlags(0);
 		HU_SetCEchoDuration(5);
-		HU_DoCEcho(va("%s\\is no longer super.\\\\\\\\", player_names[player-players]));
+		HU_DoCEcho(va("%s\\ya no es s\xFAper.\\\\\\\\", player_names[player-players]));
 	}
 }
 
@@ -4526,19 +4526,19 @@ void P_PlayerFlagBurst(player_t *player, boolean toss)
 
 		if (type == MT_REDFLAG)
 		{
-			flagtext = M_GetText("Red flag");
+			flagtext = M_GetText("bandera roja");
 			flagcolor = '\x85';
 		}
 		else
 		{
-			flagtext = M_GetText("Blue flag");
+			flagtext = M_GetText("bandera azul");
 			flagcolor = '\x84';
 		}
 
 		if (toss)
-			CONS_Printf(M_GetText("%s tossed the %c%s%c.\n"), plname, flagcolor, flagtext, 0x80);
+			CONS_Printf(M_GetText("%s lanz\xF3 la %c%s%c.\n"), plname, flagcolor, flagtext, 0x80);
 		else
-			CONS_Printf(M_GetText("%s dropped the %c%s%c.\n"), plname, flagcolor, flagtext, 0x80);
+			CONS_Printf(M_GetText("%s solt\xF3 la %c%s%c.\n"), plname, flagcolor, flagtext, 0x80);
 	}
 
 	player->gotflag = 0;

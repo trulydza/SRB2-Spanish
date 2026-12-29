@@ -1711,7 +1711,7 @@ static void G_LoadDemoExtraFiles(UINT8 **pp, UINT16 this_demo_version)
 			{
 				CONS_Alert(CONS_WARNING, M_GetText("Too many files loaded to add anymore for demo playback\n"));
 				if (!CON_Ready())
-					M_StartMessage(M_GetText("There are too many files loaded to add this demo's addons.\n\nDemo playback may desync.\n\nPress ESC\n"), NULL, MM_NOTHING);
+					M_StartMessage(M_GetText("Hay demasiados archivos cargados para a\xF1""adir los complementos de esta demo.\n\nLa reproducci\xF3n puede desincronizarse.\n\nPulsa ESC\n"), NULL, MM_NOTHING);
 			}
 			else if (ncs != FS_FOUND)
 			{
@@ -1723,7 +1723,7 @@ static void G_LoadDemoExtraFiles(UINT8 **pp, UINT16 this_demo_version)
 					CONS_Alert(CONS_NOTICE, M_GetText("Unknown error finding file %s\n"), filename);
 
 				if (!CON_Ready())
-					M_StartMessage(M_GetText("There were errors trying to add this demo's addons. Check the console for more information.\n\nDemo playback may desync.\n\nPress ESC\n"), NULL, MM_NOTHING);
+					M_StartMessage(M_GetText("Hubo errores al a\xF1""adir los complementos de esta demo. Revisa la consola.\n\nLa reproducci\xF3n puede desincronizarse.\n\nPulsa ESC\n"), NULL, MM_NOTHING);
 			}
 			else
 			{
@@ -2026,7 +2026,7 @@ void G_DoPlayDemo(char *defdemoname)
 		//FIL_DefaultExtension(defdemoname, ".lmp");
 		if (!FIL_ReadFile(defdemoname, &demobuffer))
 		{
-			snprintf(msg, 1024, M_GetText("Failed to read file '%s'.\n"), defdemoname);
+			snprintf(msg, 1024, M_GetText("No se pudo leer el archivo '%s'.\n"), defdemoname);
 			CONS_Alert(CONS_ERROR, "%s", msg);
 			gameaction = ga_nothing;
 			M_StartMessage(msg, NULL, MM_NOTHING);
@@ -2037,7 +2037,7 @@ void G_DoPlayDemo(char *defdemoname)
 	// load demo resource from WAD
 	else if ((l = W_CheckNumForName(defdemoname)) == LUMPERROR)
 	{
-		snprintf(msg, 1024, M_GetText("Failed to read lump '%s'.\n"), defdemoname);
+		snprintf(msg, 1024, M_GetText("No se pudo leer el lump '%s'.\n"), defdemoname);
 		CONS_Alert(CONS_ERROR, "%s", msg);
 		gameaction = ga_nothing;
 		M_StartMessage(msg, NULL, MM_NOTHING);
@@ -2051,7 +2051,7 @@ void G_DoPlayDemo(char *defdemoname)
 	demoplayback = true;
 	if (memcmp(demo_p, DEMOHEADER, 12))
 	{
-		snprintf(msg, 1024, M_GetText("%s is not a SRB2 replay file.\n"), pdemoname);
+		snprintf(msg, 1024, M_GetText("%s no es un archivo de repetici\xF3n de SRB2.\n"), pdemoname);
 		CONS_Alert(CONS_ERROR, "%s", msg);
 		M_StartMessage(msg, NULL, MM_NOTHING);
 		Z_Free(pdemoname);
@@ -2073,7 +2073,7 @@ void G_DoPlayDemo(char *defdemoname)
 #endif
 	{
 		// too old (or new), cannot support
-		snprintf(msg, 1024, M_GetText("%s is an incompatible replay format and cannot be played.\n"), pdemoname);
+		snprintf(msg, 1024, M_GetText("%s tiene un formato de repetici\xF3n incompatible y no se puede reproducir.\n"), pdemoname);
 		CONS_Alert(CONS_ERROR, "%s", msg);
 		M_StartMessage(msg, NULL, MM_NOTHING);
 		Z_Free(pdemoname);
@@ -2085,7 +2085,7 @@ void G_DoPlayDemo(char *defdemoname)
 	demo_p += 16; // demo checksum
 	if (memcmp(demo_p, "PLAY", 4))
 	{
-		snprintf(msg, 1024, M_GetText("%s is the wrong type of recording and cannot be played.\n"), pdemoname);
+		snprintf(msg, 1024, M_GetText("%s es un tipo de grabaci\xF3n incorrecto y no se puede reproducir.\n"), pdemoname);
 		CONS_Alert(CONS_ERROR, "%s", msg);
 		M_StartMessage(msg, NULL, MM_NOTHING);
 		Z_Free(pdemoname);
@@ -2123,31 +2123,31 @@ void G_DoPlayDemo(char *defdemoname)
 			{
 				case DFILE_ERROR_NOTLOADED:
 					snprintf(msg, 1024,
-						M_GetText("Required files for this demo are not loaded.\n\nUse\n\"playdemo %s -addfiles\"\nto load them and play the demo.\n"),
+						M_GetText("Los archivos requeridos para esta demo no est\xE1n cargados.\n\nUsa\n\"playdemo %s -addfiles\"\npara cargarlos y reproducir la demo.\n"),
 					pdemoname);
 					break;
 
 				case DFILE_ERROR_OUTOFORDER:
 					snprintf(msg, 1024,
-						M_GetText("Required files for this demo are loaded out of order.\n\nUse\n\"playdemo %s -force\"\nto play the demo anyway.\n"),
+						M_GetText("Los archivos requeridos para esta demo est\xE1n desordenados.\n\nUsa\n\"playdemo %s -force\"\npara reproducirla de todas formas.\n"),
 					pdemoname);
 					break;
 
 				case DFILE_ERROR_INCOMPLETEOUTOFORDER:
 					snprintf(msg, 1024,
-						M_GetText("Required files for this demo are not loaded, and some are out of order.\n\nUse\n\"playdemo %s -addfiles\"\nto load needed files and play the demo.\n"),
+						M_GetText("Faltan archivos requeridos para esta demo y otros est\xE1n desordenados.\n\nUsa\n\"playdemo %s -addfiles\"\npara cargarlos y reproducir la demo.\n"),
 					pdemoname);
 					break;
 
 				case DFILE_ERROR_CANNOTLOAD:
 					snprintf(msg, 1024,
-						M_GetText("Required files for this demo cannot be loaded.\n\nUse\n\"playdemo %s -force\"\nto play the demo anyway.\n"),
+						M_GetText("No se pueden cargar los archivos requeridos para esta demo.\n\nUsa\n\"playdemo %s -force\"\npara reproducirla de todas formas.\n"),
 					pdemoname);
 					break;
 
 				case DFILE_ERROR_EXTRAFILES:
 					snprintf(msg, 1024,
-						M_GetText("You have additional files loaded beyond the demo's file list.\n\nUse\n\"playdemo %s -force\"\nto play the demo anyway.\n"),
+						M_GetText("Tienes archivos adicionales cargados fuera de la lista de esta demo.\n\nUsa\n\"playdemo %s -force\"\npara reproducirla de todas formas.\n"),
 					pdemoname);
 					break;
 			}
@@ -2259,7 +2259,7 @@ void G_DoPlayDemo(char *defdemoname)
 	// Sigh ... it's an empty demo.
 	if (*demo_p == DEMOMARKER)
 	{
-		snprintf(msg, 1024, M_GetText("%s contains no data to be played.\n"), pdemoname);
+		snprintf(msg, 1024, M_GetText("%s no contiene datos para reproducir.\n"), pdemoname);
 		CONS_Alert(CONS_ERROR, "%s", msg);
 		M_StartMessage(msg, NULL, MM_NOTHING);
 		Z_Free(pdemoname);

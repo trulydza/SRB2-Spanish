@@ -377,13 +377,13 @@ GetRefuseMessage (SINT8 node, INT32 rejoinernum)
 	else if (bannednode && bannednode[node])
 	{
 		return
-			"You have been banned\n"
-			"from the server.";
+			"Has sido baneado\n"
+			"del servidor.";
 	}
 	else if (cc->localplayers != 1)
 	{
 		return
-			"Wrong player count.";
+			"N\xFAmero de jugadores incorrecto.";
 	}
 
 	if (!rejoining)
@@ -391,8 +391,8 @@ GetRefuseMessage (SINT8 node, INT32 rejoinernum)
 		if (!cv_allownewplayer.value)
 		{
 			return
-				"The server is not accepting\n"
-				"joins for the moment.";
+				"El servidor no est\xE1 aceptando\n"
+				"nuevas conexiones por ahora.";
 		}
 		else if (D_NumPlayers() >= cv_maxplayers.value)
 		{
@@ -405,10 +405,10 @@ GetRefuseMessage (SINT8 node, INT32 rejoinernum)
 	if (luafiletransfers)
 	{
 		return
-			"The serveris broadcasting a file\n"
-			"requested by a Lua script.\n"
-			"Please wait a bit and then\n"
-			"try rejoining.";
+			"El servidor est\xE1 enviando un archivo\n"
+			"solicitado por un script Lua.\n"
+			"Espera un momento y vuelve\n"
+			"a intentarlo.";
 	}
 
 	if (netgame)
@@ -418,9 +418,9 @@ GetRefuseMessage (SINT8 node, INT32 rejoinernum)
 		if (joindelay > th)
 		{
 			return va(
-					"Too many people are connecting.\n"
-					"Please wait %d seconds and then\n"
-					"try rejoining.",
+					"Demasiada gente conect\xE1ndose.\n"
+					"Espera %d segundos y vuelve\n"
+					"a intentarlo.",
 					(joindelay - th) / TICRATE);
 		}
 	}
@@ -457,7 +457,7 @@ void PT_ClientJoin(SINT8 node)
 		strlcpy(names[i], netbuffer->u.clientcfg.names[i], MAXPLAYERNAME + 1);
 		if (!EnsurePlayerNameIsGood(names[i], rejoinernum))
 		{
-			SV_SendRefuse(node, "Bad player name");
+			SV_SendRefuse(node, "Nombre de jugador inv\xE1lido");
 			return;
 		}
 	}
@@ -468,7 +468,7 @@ void PT_ClientJoin(SINT8 node)
 	{
 		/// \note Shouldn't SV_SendRefuse be called before ResetNode?
 		ResetNode(node);
-		SV_SendRefuse(node, M_GetText("Server couldn't send info, please try again"));
+		SV_SendRefuse(node, M_GetText("El servidor no pudo enviar la info,\nint\xE9ntalo de nuevo"));
 		/// \todo fix this !!!
 		return;
 	}

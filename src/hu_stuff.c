@@ -432,9 +432,9 @@ static void DoSayCommand(SINT8 target, size_t usedargs, UINT8 flags)
 	if (CHAT_MUTE)
 	{
 		if (cv_mute.value)
-			HU_AddChatText(va("%s>ERROR: The chat is muted. You can't say anything.", "\x85"), false);
+			HU_AddChatText(va("%s>ERROR: El chat est\xE1 silenciado. No puedes decir nada.", "\x85"), false);
 		else
-			HU_AddChatText(va("%s>ERROR: You have been muted. You can't say anything.", "\x85"), false);
+			HU_AddChatText(va("%s>ERROR: Has sido silenciado. No puedes decir nada.", "\x85"), false);
 		return;
 	}
 
@@ -476,14 +476,14 @@ static void DoSayCommand(SINT8 target, size_t usedargs, UINT8 flags)
 			// let it slide
 			else
 			{
-				HU_AddChatText("\x82NOTICE: \x80Invalid command format. Correct format is \'/pm<playernum> \'.", false);
+				HU_AddChatText("\x82""AVISO: \x80""Formato inv\xE1lido. Usa \'/pm<numjugador> \'.", false);
 				return;
 			}
 		}
 		// I'm very bad at C, I swear I am, additional checks eww!
 		if (spc != 0 && msg[5] != ' ')
 		{
-			HU_AddChatText("\x82NOTICE: \x80Invalid command format. Correct format is \'/pm<playernum> \'.", false);
+			HU_AddChatText("\x82""AVISO: \x80""Formato inv\xE1lido. Usa \'/pm<numjugador> \'.", false);
 			return;
 		}
 
@@ -495,7 +495,7 @@ static void DoSayCommand(SINT8 target, size_t usedargs, UINT8 flags)
 			target++; // even though playernums are from 0 to 31, target is 1 to 32, so up that by 1 to have it work!
 		else
 		{
-			HU_AddChatText(va("\x82NOTICE: \x80Player %d does not exist.", target), false); // same
+			HU_AddChatText(va("\x82""AVISO: \x80""El jugador %d no existe.", target), false); // same
 			return;
 		}
 		buf[0] = target;
@@ -712,7 +712,7 @@ static void Got_Saycmd(UINT8 **p, INT32 playernum)
 	}
 
 	if (flags & HU_SERVER_SAY)
-		dispname = "SERVER";
+		dispname = "SERVIDOR";
 	else
 		dispname = player_names[playernum];
 
@@ -796,7 +796,7 @@ static void Got_Saycmd(UINT8 **p, INT32 playernum)
 			fmt2 = "* %s%s%s%s \x82%s%s";
 		else if (target-1 == consoleplayer) // To you
 		{
-			prefix = "\x82[PM]";
+			prefix = "\x82[MP]";
 			cstart = "\x82";
 			textcolor = "\x82";
 			fmt2 = "%s<%s%s>%s\x80 %s%s";
@@ -805,7 +805,7 @@ static void Got_Saycmd(UINT8 **p, INT32 playernum)
 		{
 			// Use target's name.
 			dispname = player_names[target-1];
-			prefix = "\x82[TO]";
+			prefix = "\x82[PARA]";
 			cstart = "\x82";
 			fmt2 = "%s<%s%s>%s\x80 %s%s";
 
@@ -815,9 +815,9 @@ static void Got_Saycmd(UINT8 **p, INT32 playernum)
 		else // To your team
 		{
 			if (players[playernum].ctfteam == 1) // red
-				prefix = "\x85[TEAM]";
+				prefix = "\x85[EQUIPO]";
 			else if (players[playernum].ctfteam == 2) // blue
-				prefix = "\x84[TEAM]";
+				prefix = "\x84[EQUIPO]";
 			else
 				prefix = "\x83"; // makes sure this doesn't implode if you sayteam on non-team gamemodes
 
@@ -944,9 +944,9 @@ static void HU_sendChatMessage(void)
 	if (CHAT_MUTE)
 	{
 		if (cv_mute.value)
-			HU_AddChatText(va("%s>ERROR: The chat is muted. You can't say anything.", "\x85"), false);
+			HU_AddChatText(va("%s>ERROR: El chat est\xE1 silenciado. No puedes decir nada.", "\x85"), false);
 		else
-			HU_AddChatText(va("%s>ERROR: You have been muted. You can't say anything.", "\x85"), false);
+			HU_AddChatText(va("%s>ERROR: Has sido silenciado. No puedes decir nada.", "\x85"), false);
 		return;
 	}
 
@@ -962,7 +962,7 @@ static void HU_sendChatMessage(void)
 		// teamtalk can't send PMs, just don't send it, else everyone would be able to see it, and no one wants to see your sex RP sicko.
 		if (teamtalk)
 		{
-			HU_AddChatText(va("%sCannot send sayto in Say-Team.", "\x85"), false);
+			HU_AddChatText(va("%sNo puedes enviar mensajes privados en el chat de equipo.", "\x85"), false);
 			return;
 		}
 
@@ -976,14 +976,14 @@ static void HU_sendChatMessage(void)
 				// let it slide
 			else
 			{
-				HU_AddChatText("\x82NOTICE: \x80Invalid command format. Correct format is \'/pm<player num> \'.", false);
+				HU_AddChatText("\x82""AVISO: \x80""Formato inv\xE1lido. Usa \'/pm<numjugador> \'.", false);
 				return;
 			}
 		}
 		// I'm very bad at C, I swear I am, additional checks eww!
 		if (spc != 0 && msg[5] != ' ')
 		{
-			HU_AddChatText("\x82NOTICE: \x80Invalid command format. Correct format is \'/pm<player num> \'.", false);
+			HU_AddChatText("\x82""AVISO: \x80""Formato inv\xE1lido. Usa \'/pm<numjugador> \'.", false);
 			return;
 		}
 
@@ -994,7 +994,7 @@ static void HU_sendChatMessage(void)
 			target++; // even though playernums are from 0 to 31, target is 1 to 32, so up that by 1 to have it work!
 		else
 		{
-			HU_AddChatText(va("\x82NOTICE: \x80Player %d does not exist.", target), false); // same
+			HU_AddChatText(va("\x82""AVISO: \x80""El jugador %d no existe.", target), false); // same
 			return;
 		}
 
@@ -1443,7 +1443,7 @@ static void HU_DrawChat(void)
 	INT32 t = 0, c = 0, y = chaty - (typelines*charheight);
 	UINT32 i = 0, saylen = strlen(w_chat); // You learn new things everyday!
 	INT32 cflag = 0;
-	const char *ntalk = "Say: ", *ttalk = "Team: ";
+	const char *ntalk = "Decir: ", *ttalk = "Equipo: ";
 	const char *talk = ntalk;
 
 #ifdef NETSPLITSCREEN
@@ -1464,9 +1464,9 @@ static void HU_DrawChat(void)
 	if (CHAT_MUTE)
 	{
 		if (cv_mute.value)
-			talk = "Chat has been muted.";
+			talk = "El chat ha sido silenciado.";
 		else
-			talk = "You have been muted.";
+			talk = "Has sido silenciado.";
 		typelines = 1;
 		cflag = V_GRAYMAP; // set text in gray if chat is muted.
 	}
@@ -1574,7 +1574,7 @@ static void HU_DrawChat(void)
 		if (count == 0) // no results.
 		{
 			V_DrawFillConsoleMap(chatx+boxw+2, p_dispy- (6*count), 48, 6, 239 | V_SNAPTOBOTTOM | V_SNAPTOLEFT); // fill it like the chat so the text doesn't become hard to read because of the hud.
-			V_DrawSmallString(chatx+boxw+4, p_dispy- (6*count), V_SNAPTOBOTTOM|V_SNAPTOLEFT|V_ALLOWLOWERCASE, "NO RESULT.");
+			V_DrawSmallString(chatx+boxw+4, p_dispy- (6*count), V_SNAPTOBOTTOM|V_SNAPTOLEFT|V_ALLOWLOWERCASE, "SIN RESULT.");
 		}
 	}
 
@@ -1588,7 +1588,7 @@ static void HU_DrawChat_Old(void)
 {
 	INT32 t = 0, c = 0, y = HU_INPUTY;
 	size_t i = 0;
-	const char *ntalk = "Say: ", *ttalk = "Say-Team: ";
+	const char *ntalk = "Decir: ", *ttalk = "Equipo: ";
 	const char *talk = ntalk;
 	INT32 charwidth = 8 * con_scalefactor, charheight = 8 * con_scalefactor;
 	if (teamtalk)
@@ -1721,13 +1721,13 @@ static void HU_DrawDemoInfo(void)
 	if (modeattacking == ATTACKING_NIGHTS)
 		h -= 12;
 
-	V_DrawString(4, h-24, V_YELLOWMAP|V_ALLOWLOWERCASE, va(M_GetText("%s's replay"), player_names[0]));
+	V_DrawString(4, h-24, V_YELLOWMAP|V_ALLOWLOWERCASE, va(M_GetText("Repetici\xF3n de %s"), player_names[0]));
 	if (modeattacking)
 	{
-		V_DrawString(4, h-16, V_YELLOWMAP|V_MONOSPACE, "SCORE:");
+		V_DrawString(4, h-16, V_YELLOWMAP|V_MONOSPACE, "PUNTOS:");
 		V_DrawRightAlignedString(120, h-16, V_MONOSPACE, va("%d", hu_demoscore));
 
-		V_DrawString(4, h-8, V_YELLOWMAP|V_MONOSPACE, "TIME:");
+		V_DrawString(4, h-8, V_YELLOWMAP|V_MONOSPACE, "TIEMPO:");
 		if (hu_demotime != UINT32_MAX)
 			V_DrawRightAlignedString(120, h-8, V_MONOSPACE, va("%i:%02i.%02i",
 				G_TicsToMinutes(hu_demotime,true),
@@ -1738,7 +1738,7 @@ static void HU_DrawDemoInfo(void)
 
 		if (modeattacking == ATTACKING_RECORD)
 		{
-			V_DrawString(4, h, V_YELLOWMAP|V_MONOSPACE, "RINGS:");
+			V_DrawString(4, h, V_YELLOWMAP|V_MONOSPACE, "ANILLOS:");
 			V_DrawRightAlignedString(120, h, V_MONOSPACE, va("%d", hu_demorings));
 		}
 	}
@@ -1808,10 +1808,10 @@ void HU_Drawer(void)
 	// draw desynch text
 	if (hu_redownloadinggamestate)
 	{
-		char resynch_text[14];
+		char resynch_text[20];
 		UINT32 i;
 
-		strcpy(resynch_text, "Resynching");
+		strcpy(resynch_text, "Resincronizando");
 		for (i = 0; i < (resynch_ticker / 16) % 4; i++)
 			strcat(resynch_text, ".");
 
@@ -1835,7 +1835,7 @@ void HU_Drawer(void)
 
 		V_DrawThinString(hudinfo[HUD_LIVES].x-2, y,
 			hudinfo[HUD_LIVES].f|((leveltime & 4) ? V_SKYMAP : V_BLUEMAP),
-			"HOLD TO RETRY...");
+			"MANT\xC9N PARA REINTENTAR...");
 
 		if (strength > 9)
 			V_DrawFill(0, 0, BASEVIDWIDTH, BASEVIDHEIGHT, 0);
@@ -2543,13 +2543,13 @@ static void HU_DrawRankings(void)
 	{
 		if ((gametyperules & GTR_TIMELIMIT) && cv_timelimit.value && timelimitintics > 0)
 		{
-			V_DrawCenteredString(64, 8, 0, "TIME");
+			V_DrawCenteredString(64, 8, 0, "TIEMPO");
 			V_DrawCenteredString(64, 16, 0, va("%i:%02i", G_TicsToMinutes(stplyr->realtime, true), G_TicsToSeconds(stplyr->realtime)));
 		}
 
 		if ((gametyperules & GTR_POINTLIMIT) && cv_pointlimit.value > 0)
 		{
-			V_DrawCenteredString(256, 8, 0, "POINT LIMIT");
+			V_DrawCenteredString(256, 8, 0, "L\xCDMIT. PUNTOS");
 			V_DrawCenteredString(256, 16, 0, va("%d", cv_pointlimit.value));
 		}
 	}
@@ -2557,7 +2557,7 @@ static void HU_DrawRankings(void)
 	{
 		if (circuitmap)
 		{
-			V_DrawCenteredString(64, 8, 0, "NUMBER OF LAPS");
+			V_DrawCenteredString(64, 8, 0, "VUELTAS");
 			V_DrawCenteredString(64, 16, 0, va("%d", cv_numlaps.value));
 		}
 	}

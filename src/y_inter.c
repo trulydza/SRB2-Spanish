@@ -581,9 +581,9 @@ void Y_IntermissionDrawer(void)
 		{
 			if (LUA_HudEnabled(hud_intermissiontitletext))
 			{
-				const char *ringtext = "\x82" "50 rings, no shield";
-				const char *tut1text = "\x82" "press " "\x80" "spin";
-				const char *tut2text = "\x82" "mid-" "\x80" "jump";
+				const char *ringtext = "\x82" "50 anillos, sin escudo";
+				const char *tut1text = "\x82" "pulsa " "\x80" "giro";
+				const char *tut2text = "\x82" "en el " "\x80" "aire";
 				ttheight = 8;
 				V_DrawLevelTitle(data.spec.passedx1 + xoffset1, ttheight, 0, data.spec.passed1);
 				ttheight += V_LevelNameHeight(data.spec.passed3) + 2;
@@ -889,7 +889,7 @@ void Y_IntermissionDrawer(void)
 		INT32 x = 4;
 		INT32 y = 48;
 		UINT32 ptime, pring, pmaxring, pmonitor, pscore;
-		char sstrtime[10];
+		char sstrtime[12];
 
 		// draw the level name
 		V_DrawCenteredString(BASEVIDWIDTH/2, 8, 0, data.competition.levelstring);
@@ -944,7 +944,7 @@ void Y_IntermissionDrawer(void)
 				V_DrawString(x+36, y, V_ALLOWLOWERCASE, data.competition.name[i]);
 
 				if (players[data.competition.num[i]].pflags & PF_GAMETYPEOVER)
-					snprintf(sstrtime, sizeof sstrtime, "Time Over");
+					snprintf(sstrtime, sizeof sstrtime, "Sin tiempo");
 				else if (players[data.competition.num[i]].lives <= 0)
 					snprintf(sstrtime, sizeof sstrtime, "Game Over");
 				else

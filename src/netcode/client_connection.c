@@ -123,16 +123,16 @@ static void CL_DrawConnectionStatus(void)
 				{
 					fileneeded_t *file = &fileneeded[filedownload.current];
 
-					cltext = M_GetText("Downloading game state...");
+					cltext = M_GetText("Descargando estado del juego...");
 
 					DrawFileProgress(file, BASEVIDHEIGHT-16);
 				}
 				else
-					cltext = M_GetText("Waiting to download game state...");
+					cltext = M_GetText("Esperando para descargar estado del juego...");
 				break;
 			case CL_ASKFULLFILELIST:
 			case CL_CHECKFILES:
-				cltext = M_GetText("Checking server addon list...");
+				cltext = M_GetText("Comprobando complementos del servidor...");
 				break;
 			case CL_CONFIRMCONNECT:
 				cltext = "";

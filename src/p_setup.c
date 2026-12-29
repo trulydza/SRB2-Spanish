@@ -7570,7 +7570,7 @@ static void P_InitTagGametype(void)
 
 	if (!realnumplayers) //this should also fix the dedicated crash bug. You only pick a player if one exists to be picked.
 	{
-		CONS_Printf(M_GetText("No player currently available to become IT. Awaiting available players.\n"));
+		CONS_Printf(M_GetText("No hay jugadores disponibles para traerla. Esperando jugadores.\n"));
 		return;
 	}
 
@@ -7969,7 +7969,7 @@ boolean P_LoadLevel(boolean fromnetsave, boolean reloadinggamestate)
 		{
 			// Don't include these in the fade!
 			char tx[64];
-			V_DrawSmallString(1, 191, V_ALLOWLOWERCASE|V_TRANSLUCENT|V_SNAPTOLEFT|V_SNAPTOBOTTOM, M_GetText("Speeding off to..."));
+			V_DrawSmallString(1, 191, V_ALLOWLOWERCASE|V_TRANSLUCENT|V_SNAPTOLEFT|V_SNAPTOBOTTOM, M_GetText("Yendo hacia..."));
 			snprintf(tx, 63, "%s%s%s",
 				mapheaderinfo[gamemap-1]->lvlttl,
 				(mapheaderinfo[gamemap-1]->levelflags & LF_NOZONE) ? "" : " Zone",

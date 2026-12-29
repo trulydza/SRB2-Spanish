@@ -1171,7 +1171,7 @@ static void SetPlayerName(INT32 playernum, char *newname)
 		if (strcasecmp(newname, player_names[playernum]) != 0)
 		{
 			if (netgame)
-				HU_AddChatText(va("\x82*%s renamed to %s", player_names[playernum], newname), false);
+				HU_AddChatText(va("\x82*%s cambi\xF3 su nombre a %s", player_names[playernum], newname), false);
 
 			player_name_changes[playernum]++;
 
@@ -1321,7 +1321,7 @@ static void SendNameAndColor(void)
 	if (player_name_changes[consoleplayer] >= MAXNAMECHANGES)
 	{
 		CV_StealthSet(&cv_playername, player_names[consoleplayer]);
-		HU_AddChatText("\x85*You must wait to change your name again", false);
+		HU_AddChatText("\x85*Debes esperar para cambiar tu nombre de nuevo", false);
 	}
 	else if ((cv_mute.value || players[consoleplayer].muted) && !(server || IsPlayerAdmin(consoleplayer)))
 		CV_StealthSet(&cv_playername, player_names[consoleplayer]);
@@ -2176,9 +2176,9 @@ static void Got_Pause(UINT8 **cp, INT32 playernum)
 				playername = player_names[playernum];
 
 			if (paused)
-				CONS_Printf(M_GetText("Game paused by %s\n"), playername);
+				CONS_Printf(M_GetText("Partida pausada por %s\n"), playername);
 			else
-				CONS_Printf(M_GetText("Game unpaused by %s\n"), playername);
+				CONS_Printf(M_GetText("Partida reanudada por %s\n"), playername);
 		}
 
 		if (paused)
@@ -2301,7 +2301,7 @@ static void Got_Clearscores(UINT8 **cp, INT32 playernum)
 	for (i = 0; i < MAXPLAYERS; i++)
 		players[i].score = players[i].recordscore = 0;
 
-	CONS_Printf(M_GetText("Scores have been reset by the server.\n"));
+	CONS_Printf(M_GetText("El servidor ha reiniciado las puntuaciones.\n"));
 }
 
 // Team changing functions
@@ -2568,16 +2568,16 @@ static void Got_MutePlayer(UINT8 **cp, INT32 playernum)
 	if (!players[player].muted && muted)
 	{
 		if (player == consoleplayer)
-			CONS_Printf(M_GetText("You have been muted.\n"));
+			CONS_Printf(M_GetText("Has sido silenciado.\n"));
 		else
-			CONS_Printf(M_GetText("%s has been muted.\n"), player_names[player]);
+			CONS_Printf(M_GetText("%s ha sido silenciado.\n"), player_names[player]);
 	}
 	else if (players[player].muted && !muted)
 	{
 		if (player == consoleplayer)
-			CONS_Printf(M_GetText("You are no longer muted.\n"));
+			CONS_Printf(M_GetText("Ya no est\xE1s silenciado.\n"));
 		else
-			CONS_Printf(M_GetText("%s is no longer muted.\n"), player_names[player]);
+			CONS_Printf(M_GetText("%s ya no est\xE1 silenciado.\n"), player_names[player]);
 	}
 
 	players[player].muted = muted;
@@ -2899,35 +2899,35 @@ static void Got_Teamchange(UINT8 **cp, INT32 playernum)
 	if (NetPacket.packet.autobalance)
 	{
 		if (NetPacket.packet.newteam == 1)
-			CONS_Printf(M_GetText("%s was autobalanced to the %c%s%c.\n"), player_names[playernum], '\x85', M_GetText("Red Team"), '\x80');
+			CONS_Printf(M_GetText("%s fue autobalanceado al %c%s%c.\n"), player_names[playernum], '\x85', M_GetText("Equipo Rojo"), '\x80');
 		else if (NetPacket.packet.newteam == 2)
-			CONS_Printf(M_GetText("%s was autobalanced to the %c%s%c.\n"), player_names[playernum], '\x84', M_GetText("Blue Team"), '\x80');
+			CONS_Printf(M_GetText("%s fue autobalanceado al %c%s%c.\n"), player_names[playernum], '\x84', M_GetText("Equipo Azul"), '\x80');
 	}
 	else if (NetPacket.packet.scrambled)
 	{
 		if (NetPacket.packet.newteam == 1)
-			CONS_Printf(M_GetText("%s was scrambled to the %c%s%c.\n"), player_names[playernum], '\x85', M_GetText("Red Team"), '\x80');
+			CONS_Printf(M_GetText("%s fue mezclado al %c%s%c.\n"), player_names[playernum], '\x85', M_GetText("Equipo Rojo"), '\x80');
 		else if (NetPacket.packet.newteam == 2)
-			CONS_Printf(M_GetText("%s was scrambled to the %c%s%c.\n"), player_names[playernum], '\x84', M_GetText("Blue Team"), '\x80');
+			CONS_Printf(M_GetText("%s fue mezclado al %c%s%c.\n"), player_names[playernum], '\x84', M_GetText("Equipo Azul"), '\x80');
 	}
 	else if (NetPacket.packet.newteam == 1)
 	{
 		if (G_TagGametype())
-			CONS_Printf(M_GetText("%s is now IT!\n"), player_names[playernum]);
+			CONS_Printf(M_GetText("\xA1%s ahora la trae!\n"), player_names[playernum]);
 		else
-			CONS_Printf(M_GetText("%s switched to the %c%s%c.\n"), player_names[playernum], '\x85', M_GetText("Red Team"), '\x80');
+			CONS_Printf(M_GetText("%s se cambi\xF3 al %c%s%c.\n"), player_names[playernum], '\x85', M_GetText("Equipo Rojo"), '\x80');
 	}
 	else if (NetPacket.packet.newteam == 2)
 	{
 		if (G_TagGametype())
-			CONS_Printf(M_GetText("%s is no longer IT!\n"), player_names[playernum]);
+			CONS_Printf(M_GetText("%s ya no la trae.\n"), player_names[playernum]);
 		else
-			CONS_Printf(M_GetText("%s switched to the %c%s%c.\n"), player_names[playernum], '\x84', M_GetText("Blue Team"), '\x80');
+			CONS_Printf(M_GetText("%s se cambi\xF3 al %c%s%c.\n"), player_names[playernum], '\x84', M_GetText("Equipo Azul"), '\x80');
 	}
 	else if (NetPacket.packet.newteam == 3)
-		CONS_Printf(M_GetText("%s entered the game.\n"), player_names[playernum]);
+		CONS_Printf(M_GetText("%s entr\xF3 en la partida.\n"), player_names[playernum]);
 	else
-		CONS_Printf(M_GetText("%s became a spectator.\n"), player_names[playernum]);
+		CONS_Printf(M_GetText("%s ahora es espectador.\n"), player_names[playernum]);
 
 	//reset view if you are changed, or viewing someone who was changed.
 	if (playernum == consoleplayer || displayplayer == playernum)
@@ -3141,7 +3141,7 @@ static void Got_Verification(UINT8 **cp, INT32 playernum)
 	if (num != consoleplayer)
 		return;
 
-	CONS_Printf(M_GetText("You are now a server administrator.\n"));
+	CONS_Printf(M_GetText("Ahora eres administrador del servidor.\n"));
 }
 
 static void Command_RemoveAdmin_f(void)
@@ -3194,7 +3194,7 @@ static void Got_Removal(UINT8 **cp, INT32 playernum)
 	if (num != consoleplayer)
 		return;
 
-	CONS_Printf(M_GetText("You are no longer a server administrator.\n"));
+	CONS_Printf(M_GetText("Ya no eres administrador del servidor.\n"));
 }
 
 static void Command_MotD_f(void)
@@ -5062,9 +5062,9 @@ static void Mute_OnChange(void)
 		return;
 
 	if (cv_mute.value)
-		CONS_Printf(M_GetText("Chat has been muted.\n"));
+		CONS_Printf(M_GetText("El chat ha sido silenciado.\n"));
 	else
-		CONS_Printf(M_GetText("Chat is no longer muted.\n"));
+		CONS_Printf(M_GetText("El chat ya no est\xE1 silenciado.\n"));
 }
 
 /** Hack to clear all changed flags after game start.

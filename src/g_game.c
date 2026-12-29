@@ -2293,7 +2293,7 @@ void G_Ticker(boolean run)
 			{
 				char kickmsg[256];
 
-				strcpy(kickmsg, M_GetText("\x82*Bot %s has been removed"));
+				strcpy(kickmsg, M_GetText("\x82*El bot %s ha sido eliminado"));
 				strcpy(kickmsg, va(kickmsg, player_names[i], i));
 				HU_AddChatText(kickmsg, false);
 			}
@@ -3392,7 +3392,7 @@ void G_ExitLevel(void)
 		}
 
 		if (!(gametyperules & (GTR_FRIENDLY|GTR_CAMPAIGN)))
-			CONS_Printf(M_GetText("The round has ended.\n"));
+			CONS_Printf(M_GetText("La ronda ha terminado.\n"));
 
 		// Remove CEcho text on round end.
 		HU_ClearCEcho();
@@ -4774,12 +4774,12 @@ void G_LoadGame(UINT32 slot, INT16 mapoverride)
 	if (strcmp((const char *)&savebuffer.buf[savebuffer.pos], (const char *)vcheck))
 	{
 #ifdef SAVEGAME_OTHERVERSIONS
-		M_StartMessage(M_GetText("Save game from different version.\nYou can load this savegame, but\nsaving afterwards will be disabled.\n\nDo you want to continue anyway?\n\n(Press 'Y' to confirm)\n"),
+		M_StartMessage(M_GetText("Partida guardada de otra versi\xF3n.\nPuedes cargarla, pero el guardado\nquedar\xE1 desactivado despu\xE9s.\n\n\xBFQuieres continuar de todas formas?\n\n(Pulsa 'Y' para confirmar)\n"),
 		               M_ForceLoadGameResponse, MM_YESNO);
 		//Freeing done by the callback function of the above message
 #else
 		M_ClearMenus(true); // so ESC backs out to title
-		M_StartMessage(M_GetText("Save game from different version\n\nPress ESC\n"), NULL, MM_NOTHING);
+		M_StartMessage(M_GetText("Partida guardada de otra versi\xF3n\n\nPulsa ESC\n"), NULL, MM_NOTHING);
 		Command_ExitGame_f();
 		Z_Free(savebuffer.buf);
 
@@ -4800,7 +4800,7 @@ void G_LoadGame(UINT32 slot, INT16 mapoverride)
 	if (!P_LoadGame(&savebuffer, mapoverride))
 	{
 		M_ClearMenus(true); // so ESC backs out to title
-		M_StartMessage(M_GetText("Savegame file corrupted\n\nPress ESC\n"), NULL, MM_NOTHING);
+		M_StartMessage(M_GetText("Archivo de guardado da\xF1""ado\n\nPulsa ESC\n"), NULL, MM_NOTHING);
 		Command_ExitGame_f();
 		Z_Free(savebuffer.buf);
 

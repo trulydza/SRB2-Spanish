@@ -589,7 +589,7 @@ static void D_Display(void)
 #else
 		INT32 y = ((automapactive) ? (32) : (BASEVIDHEIGHT/2));
 		M_DrawTextBox((BASEVIDWIDTH/2) - (60), y - (16), 13, 2);
-		V_DrawCenteredString(BASEVIDWIDTH/2, y - (4), V_YELLOWMAP, "Game Paused");
+		V_DrawCenteredString(BASEVIDWIDTH/2, y - (4), V_YELLOWMAP, "Juego Pausado");
 #endif
 	}
 
@@ -1015,7 +1015,7 @@ void D_StartTitle(void)
 		CV_SetValue(&cv_alwaysfreelook, tutorialfreelook);
 		CV_SetValue(&cv_mousemove, tutorialmousemove);
 		CV_SetValue(&cv_analog[0], tutorialanalog);
-		M_StartMessage("Do you want to \x82save the recommended \x82movement controls?\x80\n\nPress 'Y' or 'Enter' to confirm\nPress 'N' or any key to keep \nyour current controls",
+		M_StartMessage("\xBF""Quieres \x82guardar los controles de \x82movimiento recomendados?\x80\n\nPulsa 'Y' o 'Enter' para confirmar\nPulsa 'N' u otra tecla para mantener\ntus controles actuales",
 			M_TutorialSaveControlResponse, MM_YESNO);
 	}
 	tutorialmode = false;

@@ -4598,7 +4598,7 @@ static void P_ProcessTeamBase(player_t *player, boolean redteam)
 
 	HU_SetCEchoFlags(V_AUTOFADEOUT|V_ALLOWLOWERCASE);
 	HU_SetCEchoDuration(5);
-	HU_DoCEcho(va(M_GetText("%s%s\200\\CAPTURED THE %s%s FLAG\200.\\\\\\\\"), redteam ? "\205" : "\204", player_names[player-players], redteam ? "\204" : "\205", redteam ? "BLUE" : "RED"));
+	HU_DoCEcho(va(M_GetText("%s%s\200\\CAPTUR\xD3 LA BANDERA %s%s\200.\\\\\\\\"), redteam ? "\205" : "\204", player_names[player-players], redteam ? "\204" : "\205", redteam ? "AZUL" : "ROJA"));
 
 	if (splitscreen || players[consoleplayer].ctfteam == (redteam ? 1 : 2))
 		S_StartSound(NULL, sfx_flgcap);
@@ -4698,11 +4698,11 @@ static void P_ProcessFinishLine(player_t *player)
 			player->drillmeter += 48*20;
 
 		if (player->laps >= (UINT8)cv_numlaps.value)
-			CONS_Printf(M_GetText("%s has finished the race.\n"), player_names[player-players]);
+			CONS_Printf(M_GetText("%s ha terminado la carrera.\n"), player_names[player-players]);
 		else if (player->laps == (UINT8)cv_numlaps.value-1)
-			CONS_Printf(M_GetText("%s started the \205final lap\200!\n"), player_names[player-players]);
+			CONS_Printf(M_GetText("\xA1%s comenz\xF3 la \205vuelta final\200!\n"), player_names[player-players]);
 		else
-			CONS_Printf(M_GetText("%s started lap %u\n"), player_names[player-players], (UINT32)player->laps+1);
+			CONS_Printf(M_GetText("%s comenz\xF3 la vuelta %u\n"), player_names[player-players], (UINT32)player->laps+1);
 
 		// Reset starposts (checkpoints) info
 		player->starpostscale = player->starpostangle = player->starposttime = player->starpostnum = 0;

@@ -527,11 +527,11 @@ static menuitem_t MISC_AddonsMenu[] =
 // ---------------------------------
 static menuitem_t MAPauseMenu[] =
 {
-	{IT_CALL | IT_STRING,    NULL, "Emblem Hints...",      M_EmblemHints,         32},
+	{IT_CALL | IT_STRING,    NULL, "Pistas de emblemas...", M_EmblemHints,         32},
 
-	{IT_CALL | IT_STRING,    NULL, "Continue",             M_SelectableClearMenus,48},
-	{IT_CALL | IT_STRING,    NULL, "Retry",                M_ModeAttackRetry,     56},
-	{IT_CALL | IT_STRING,    NULL, "Abort",                M_ModeAttackEndGame,   64},
+	{IT_CALL | IT_STRING,    NULL, "Continuar",             M_SelectableClearMenus,48},
+	{IT_CALL | IT_STRING,    NULL, "Reintentar",            M_ModeAttackRetry,     56},
+	{IT_CALL | IT_STRING,    NULL, "Abandonar",             M_ModeAttackEndGame,   64},
 };
 
 typedef enum
@@ -626,26 +626,26 @@ typedef enum
 // Prefix: MISC_
 static menuitem_t MISC_ScrambleTeamMenu[] =
 {
-	{IT_STRING|IT_CVAR,      NULL, "Scramble Method", &cv_dummyscramble,     30},
-	{IT_WHITESTRING|IT_CALL, NULL, "Confirm",         M_ConfirmTeamScramble, 90},
+	{IT_STRING|IT_CVAR,      NULL, "M\xE9todo de mezcla", &cv_dummyscramble,  30},
+	{IT_WHITESTRING|IT_CALL, NULL, "Confirmar",           M_ConfirmTeamScramble, 90},
 };
 
 static menuitem_t MISC_ChangeTeamMenu[] =
 {
-	{IT_STRING|IT_CVAR,              NULL, "Select Team",             &cv_dummyteam,    30},
-	{IT_WHITESTRING|IT_CALL,         NULL, "Confirm",           M_ConfirmTeamChange,    90},
+	{IT_STRING|IT_CVAR,              NULL, "Elegir equipo",             &cv_dummyteam,    30},
+	{IT_WHITESTRING|IT_CALL,         NULL, "Confirmar",           M_ConfirmTeamChange,    90},
 };
 
 gtdesc_t gametypedesc[NUMGAMETYPES] =
 {
-	{{ 54,  54}, "Play through the single-player campaign with your friends, teaming up to beat Dr Eggman's nefarious challenges!"},
-	{{103, 103}, "Speed your way through the main acts, competing in several different categories to see who's the best."},
-	{{190, 190}, "There's not much to it - zoom through the level faster than everyone else."},
-	{{ 66,  66}, "Sling rings at your foes in a free-for-all battle. Use the special weapon rings to your advantage!"},
-	{{153,  37}, "Sling rings at your foes in a color-coded battle. Use the special weapon rings to your advantage!"},
-	{{123, 123}, "Whoever's IT has to hunt down everyone else. If you get caught, you have to turn on your former friends!"},
-	{{150, 150}, "Try and find a good hiding place in these maps - we dare you."},
-	{{ 37, 153}, "Steal the flag from the enemy's base and bring it back to your own, but watch out - they could just as easily steal yours!"},
+	{{ 54,  54}, "Juega la campa\xF1""a de un jugador con tus amigos y unan fuerzas para vencer los planes del Dr. Eggman."},
+	{{103, 103}, "Atraviesa los actos principales a toda velocidad compitiendo en varias categor\xED""as para ver qui\xE9n es el mejor."},
+	{{190, 190}, "Sin complicaciones: cruza el nivel m\xE1s r\xE1pido que los dem\xE1s."},
+	{{ 66,  66}, "Lanza anillos a tus rivales en un todos contra todos. \xA1Usa los anillos de armas especiales a tu favor!"},
+	{{153,  37}, "Lanza anillos a tus rivales en una batalla por equipos. \xA1Usa los anillos de armas especiales a tu favor!"},
+	{{123, 123}, "Quien la trae debe atrapar a todos los dem\xE1s. \xA1Si te atrapan, tendr\xE1s que ir tras tus antiguos amigos!"},
+	{{150, 150}, "Intenta encontrar un buen escondite en estos mapas; te retamos."},
+	{{ 37, 153}, "Roba la bandera de la base enemiga y ll\xE9vala a la tuya, pero cuidado: \xA1tambi\xE9n pueden robar la tuya!"},
 };
 
 static menuitem_t MISC_ChangeLevelMenu[] =
@@ -1343,7 +1343,7 @@ static menuitem_t OP_VideoOptionsMenu[] =
 	{IT_HEADER, NULL, "Diagnostico", NULL, 184},
 	{IT_STRING | IT_CVAR, NULL, "Mostrar FPS",                  &cv_ticrate,         190},
 	{IT_STRING | IT_CVAR, NULL, "Limpiar al redibujar",       &cv_homremoval,      195},
-	{IT_STRING | IT_CVAR, NULL, "Show \"FOCUS LOST\"",       &cv_showfocuslost,   200},
+	{IT_STRING | IT_CVAR, NULL, "Mostrar \"FOCO PERDIDO\"",  &cv_showfocuslost,   200},
 
 #ifdef HWRENDER
 	{IT_HEADER, NULL, "Renderizador", NULL, 208},
@@ -4462,56 +4462,55 @@ static void M_DrawGenericMenu(void)
 	}
 }
 
-const char *PlaystyleNames[4] = {"\x86Strafe\x80", "Manual", "Automatic", "Old Analog??"};
+const char *PlaystyleNames[4] = {"\x86Strafe\x80", "Manual", "Autom\xE1tico", "Anal\xF3gico antiguo??"};
 const char *PlaystyleDesc[4] = {
 	// Strafe (or Legacy)
-	"A play style resembling\n"
-	"old-school SRB2 gameplay.\n"
+	"Un estilo parecido al SRB2\n"
+	"de la vieja escuela.\n"
 	"\n"
-	"This play style is identical\n"
-	"to Manual, except that the\n"
-	"player always looks in the\n"
-	"direction of the camera."
+	"Es id\xE9ntico a Manual, salvo\n"
+	"que el jugador siempre mira\n"
+	"en la direcci\xF3n de la c\xE1mara."
 	,
 
 	// Manual (formerly Standard)
-	"A play style made for full control,\n"
-	"using a keyboard and mouse.\n"
+	"Un estilo hecho para control\n"
+	"total con teclado y rat\xF3n.\n"
 	"\n"
-	"The camera rotates only when\n"
-	"you tell it to. The player\n"
-	"looks in the direction they're\n"
-	"moving, but acts in the direction\n"
-	"the camera is facing.\n"
+	"La c\xE1mara solo gira cuando t\xFA\n"
+	"lo indicas. El jugador mira\n"
+	"hacia donde se mueve, pero\n"
+	"act\xFA""a hacia donde apunta\n"
+	"la c\xE1mara.\n"
 	"\n"
-	"Mastery of this play style will\n"
-	"open up the highest level of play!"
+	"\xA1""Dominar este estilo te dar\xE1\n"
+	"el m\xE1ximo nivel de juego!"
 	,
 
 	// Automatic (formerly Simple)
-	"The default play style, designed for\n"
-	"gamepads and hassle-free play.\n"
+	"El estilo por defecto, pensado\n"
+	"para gamepads y comodidad.\n"
 	"\n"
-	"The camera rotates automatically\n"
-	"as you move, and the player faces\n"
-	"and acts in the direction\n"
-	"they're moving.\n"
+	"La c\xE1mara gira sola al moverte\n"
+	"y el jugador mira y act\xFA""a en\n"
+	"la direcci\xF3n del movimiento.\n"
 	"\n"
-	"Hold \x82" "Center View\x80 to lock the\n"
-	"camera behind the player, or target\n"
-	"enemies, bosses and monitors!\n"
+	"Mant\xE9n \x82" "Centrar Vista\x80 para\n"
+	"fijar la c\xE1mara detr\xE1s o\n"
+	"apuntar a enemigos y jefes."
 	,
 
 	// Old Analog
-	"I see.\n"
+	"Ya veo.\n"
 	"\n"
-	"You really liked the old analog mode,\n"
-	"so when 2.2 came out, you opened up\n"
-	"your config file and brought it back.\n"
+	"Te gustaba tanto el viejo modo\n"
+	"anal\xF3gico que al salir la 2.2\n"
+	"abriste tu config para traerlo\n"
+	"de vuelta.\n"
 	"\n"
-	"That's absolutely valid, but I implore\n"
-	"you to try the new Automatic play style\n"
-	"instead!"
+	"Es totalmente v\xE1lido, pero te\n"
+	"animo a probar el nuevo estilo\n"
+	"Autom\xE1tico en su lugar."
 };
 
 static UINT8 playstyle_activeplayer = 0, playstyle_currentchoice = 0;
@@ -5305,7 +5304,7 @@ static boolean M_PrepareLevelPlatter(INT32 gt, boolean nextmappick)
 
 	if (levellistmode == LLM_CREATESERVER)
 	{
-		sprintf(levelselect.rows[0].header, "Gametype");
+		sprintf(levelselect.rows[0].header, "Modo de juego");
 		lswide(0) = true;
 		levelselect.rows[row].mapavailable[2] = levelselect.rows[row].mapavailable[1] = levelselect.rows[row].mapavailable[0] = false;
 		startrow = row = 1;
@@ -6230,7 +6229,7 @@ static void M_AddonsOptions(INT32 choice)
 	M_SetupNextMenu(&OP_AddonsOptionsDef);
 }
 
-#define LOCATIONSTRING1 "Visit \x83SRB2.ORG/ADDONS\x80 to get & make addons!"
+#define LOCATIONSTRING1 "\xA1Visita \x83SRB2.ORG/ADDONS\x80 para conseguir y crear complementos!"
 //#define LOCATIONSTRING2 "Visit \x88SRB2.ORG/ADDONS\x80 to get & make addons!"
 
 static void M_LoadAddonsPatches(void)
@@ -6373,7 +6372,7 @@ static char *M_AddonsHeaderPath(void)
 
 #define UNEXIST S_StartSound(NULL, sfx_lose);\
 		M_SetupNextMenu(MISC_AddonsDef.prevMenu);\
-		M_StartMessage(va("\x82%s\x80\nThis folder no longer exists!\nAborting to main menu.\n\n(Press a key)\n", M_AddonsHeaderPath()),NULL,MM_NOTHING)
+		M_StartMessage(va("\x82%s\x80\n\xA1""Esta carpeta ya no existe!\nVolviendo al men\xFA principal.\n\n(Pulsa una tecla)\n", M_AddonsHeaderPath()),NULL,MM_NOTHING)
 
 #define CLEARNAME Z_Free(refreshdirname);\
 					refreshdirname = NULL
@@ -6401,14 +6400,14 @@ static boolean M_AddonsRefresh(void)
 		{
 			S_StartSound(NULL, sfx_lose);
 			if (refreshdirmenu & REFRESHDIR_MAX)
-				message = va("%c%s\x80\nMaximum number of add-ons reached.\nA file could not be loaded.\nIf you wish to play with this add-on, restart the game to clear existing ones.\n\n(Press a key)\n", ('\x80' + (highlightflags>>V_CHARCOLORSHIFT)), refreshdirname);
+				message = va("%c%s\x80\nSe alcanz\xF3 el m\xE1ximo de complementos.\nNo se pudo cargar un archivo.\nSi quieres jugar con este complemento,\nreinicia el juego para limpiar los actuales.\n\n(Pulsa una tecla)\n", ('\x80' + (highlightflags>>V_CHARCOLORSHIFT)), refreshdirname);
 			else
-				message = va("%c%s\x80\nA file was not loaded.\nCheck the console log for more information.\n\n(Press a key)\n", ('\x80' + (highlightflags>>V_CHARCOLORSHIFT)), refreshdirname);
+				message = va("%c%s\x80\nNo se carg\xF3 un archivo.\nRevisa el registro de la consola\npara m\xE1s informaci\xF3n.\n\n(Pulsa una tecla)\n", ('\x80' + (highlightflags>>V_CHARCOLORSHIFT)), refreshdirname);
 		}
 		else if (refreshdirmenu & (REFRESHDIR_WARNING|REFRESHDIR_ERROR))
 		{
 			S_StartSound(NULL, sfx_skid);
-			message = va("%c%s\x80\nA file was loaded with %s.\nCheck the console log for more information.\n\n(Press a key)\n", ('\x80' + (highlightflags>>V_CHARCOLORSHIFT)), refreshdirname, ((refreshdirmenu & REFRESHDIR_ERROR) ? "errors" : "warnings"));
+			message = va("%c%s\x80\nSe carg\xF3 un archivo con %s.\nRevisa el registro de la consola\npara m\xE1s informaci\xF3n.\n\n(Pulsa una tecla)\n", ('\x80' + (highlightflags>>V_CHARCOLORSHIFT)), refreshdirname, ((refreshdirmenu & REFRESHDIR_ERROR) ? "errores" : "advertencias"));
 		}
 
 		if (message)
@@ -6703,7 +6702,7 @@ static void M_HandleAddons(INT32 choice)
 								if (!preparefilemenu(false))
 								{
 									S_StartSound(NULL, sfx_skid);
-									M_StartMessage(va("%c%s\x80\nThis folder is empty.\n\n(Press a key)\n", ('\x80' + (highlightflags>>V_CHARCOLORSHIFT)), M_AddonsHeaderPath()),NULL,MM_NOTHING);
+									M_StartMessage(va("%c%s\x80\nEsta carpeta est\xE1 vac\xED""a.\n\n(Pulsa una tecla)\n", ('\x80' + (highlightflags>>V_CHARCOLORSHIFT)), M_AddonsHeaderPath()),NULL,MM_NOTHING);
 									menupath[menupathindex[++menudepthleft]] = 0;
 
 									if (!preparefilemenu(true))
@@ -6722,7 +6721,7 @@ static void M_HandleAddons(INT32 choice)
 							else
 							{
 								S_StartSound(NULL, sfx_lose);
-								M_StartMessage(va("%c%s\x80\nThis folder is too deep to navigate to!\n\n(Press a key)\n", ('\x80' + (highlightflags>>V_CHARCOLORSHIFT)), M_AddonsHeaderPath()),NULL,MM_NOTHING);
+								M_StartMessage(va("%c%s\x80\n\xA1""Esta carpeta est\xE1 demasiado anidada para navegar!\n\n(Pulsa una tecla)\n", ('\x80' + (highlightflags>>V_CHARCOLORSHIFT)), M_AddonsHeaderPath()),NULL,MM_NOTHING);
 								menupath[menupathindex[menudepthleft]] = 0;
 							}
 							break;
@@ -6736,7 +6735,7 @@ static void M_HandleAddons(INT32 choice)
 							}
 							break;
 						case EXT_TXT:
-							M_StartMessage(va("%c%s\x80\nThis file may not be a console script.\nAttempt to run anyways? \n\n(Press 'Y' to confirm)\n", ('\x80' + (highlightflags>>V_CHARCOLORSHIFT)), dirmenu[dir_on[menudepthleft]]+DIR_STRING),M_AddonExec,MM_YESNO);
+							M_StartMessage(va("%c%s\x80\nEste archivo puede no ser un script de consola.\n\xBFIntentar ejecutarlo de todas formas?\n\n(Pulsa 'Y' para confirmar)\n", ('\x80' + (highlightflags>>V_CHARCOLORSHIFT)), dirmenu[dir_on[menudepthleft]]+DIR_STRING),M_AddonExec,MM_YESNO);
 							break;
 						case EXT_CFG:
 							M_AddonExec(KEY_ENTER);
@@ -7183,18 +7182,18 @@ static void M_DrawChecklist(void)
 									if (hours)
 									{
 										if (minutes)
-											beat = va("Play the game for %d hour%s %d minute%s", hours, getplural(hours), minutes, getplural(minutes));
+											beat = va("Juega durante %d hora%s %d minuto%s", hours, getplural(hours), minutes, getplural(minutes));
 										else
-											beat = va("Play the game for %d hour%s", hours, getplural(hours));
+											beat = va("Juega durante %d hora%s", hours, getplural(hours));
 									}
 									else
 									{
 										if (minutes && seconds)
-											beat = va("Play the game for %d minute%s %d second%s", minutes, getplural(minutes), seconds, getplural(seconds));
+											beat = va("Juega durante %d minuto%s %d segundo%s", minutes, getplural(minutes), seconds, getplural(seconds));
 										else if (minutes)
-											beat = va("Play the game for %d minute%s", minutes, getplural(minutes));
+											beat = va("Juega durante %d minuto%s", minutes, getplural(minutes));
 										else
-											beat = va("Play the game for %d second%s", seconds, getplural(seconds));
+											beat = va("Juega durante %d segundo%s", seconds, getplural(seconds));
 									}
 #undef getplural
 								}
@@ -7214,20 +7213,20 @@ static void M_DrawChecklist(void)
 										switch (cond[condnum].type)
 										{
 											case UC_MAPVISITED:
-												beat = va("Visit %s", level);
+												beat = va("Visita %s", level);
 												break;
 											case UC_MAPALLEMERALDS:
-												beat = va("Beat %s with all emeralds", level);
+												beat = va("Supera %s con todas las esmeraldas", level);
 												break;
 											case UC_MAPULTIMATE:
-												beat = va("Beat %s in Ultimate mode", level);
+												beat = va("Supera %s en modo Ultimate", level);
 												break;
 											case UC_MAPPERFECT:
-												beat = va("Get all rings in %s", level);
+												beat = va("Consigue todos los anillos en %s", level);
 												break;
 											case UC_MAPBEATEN:
 											default:
-												beat = va("Beat %s", level);
+												beat = va("Supera %s", level);
 												break;
 										}
 										Z_Free(title);
@@ -7247,16 +7246,16 @@ static void M_DrawChecklist(void)
 										switch (cond[condnum].type)
 										{
 											case UC_MAPSCORE:
-												beat = va("Get %d points in %s", cond[condnum].requirement, level);
+												beat = va("Consigue %d puntos en %s", cond[condnum].requirement, level);
 												break;
 											case UC_MAPTIME:
-												beat = va("Beat %s in %d:%02d.%02d", level,
+												beat = va("Supera %s en %d:%02d.%02d", level,
 												G_TicsToMinutes(cond[condnum].requirement, true),
 												G_TicsToSeconds(cond[condnum].requirement),
 												G_TicsToCentiseconds(cond[condnum].requirement));
 												break;
 											case UC_MAPRINGS:
-												beat = va("Get %d rings in %s", cond[condnum].requirement, level);
+												beat = va("Consigue %d anillos en %s", cond[condnum].requirement, level);
 												break;
 											default:
 												break;
@@ -7272,16 +7271,16 @@ static void M_DrawChecklist(void)
 									switch (cond[condnum].type)
 									{
 										case UC_OVERALLSCORE:
-											beat = va("Get %d points over all maps", cond[condnum].requirement);
+											beat = va("Consigue %d puntos en total", cond[condnum].requirement);
 											break;
 										case UC_OVERALLTIME:
-											beat = va("Get a total time of less than %d:%02d.%02d",
+											beat = va("Consigue un tiempo total menor a %d:%02d.%02d",
 											G_TicsToMinutes(cond[condnum].requirement, true),
 											G_TicsToSeconds(cond[condnum].requirement),
 											G_TicsToCentiseconds(cond[condnum].requirement));
 											break;
 										case UC_OVERALLRINGS:
-											beat = va("Get %d rings over all maps", cond[condnum].requirement);
+											beat = va("Consigue %d anillos en total", cond[condnum].requirement);
 											break;
 										default:
 											break;
@@ -7291,17 +7290,17 @@ static void M_DrawChecklist(void)
 							case UC_GAMECLEAR:
 							case UC_ALLEMERALDS:
 								{
-									const char *emeraldtext = ((cond[condnum].type == UC_ALLEMERALDS) ? " with all emeralds" : "");
+									const char *emeraldtext = ((cond[condnum].type == UC_ALLEMERALDS) ? " con todas las esmeraldas" : "");
 									if (cond[condnum].requirement != 1)
-										beat = va("Beat the game %d times%s",
+										beat = va("Supera el juego %d veces%s",
 										cond[condnum].requirement, emeraldtext);
 									else
-										beat = va("Beat the game%s",
+										beat = va("Supera el juego%s",
 										emeraldtext);
 								}
 								break;
 							case UC_TOTALEMBLEMS:
-								beat = va("Collect %s%d emblems", ((numemblems+numextraemblems == cond[condnum].requirement) ? "all " : ""), cond[condnum].requirement);
+								beat = va("Re\xFAne %s%d emblemas", ((numemblems+numextraemblems == cond[condnum].requirement) ? "todos los " : ""), cond[condnum].requirement);
 								break;
 							case UC_NIGHTSTIME:
 							case UC_NIGHTSSCORE:
@@ -7445,7 +7444,7 @@ static void M_DrawEmblemHints(void)
 		if (itemOn == 0){
 			pageflag = V_YELLOWMAP;
 		}
-		V_DrawString(currentMenu->x + 40, currentMenu->y + 10, pageflag, va("%d of %d",hintpage, local/(NUMHINTS*2) + 1));
+		V_DrawString(currentMenu->x + 40, currentMenu->y + 10, pageflag, va("%d de %d",hintpage, local/(NUMHINTS*2) + 1));
 	}
 
 	// If there are more than 1 page's but less than 2 pages' worth of emblems on the last possible page,
@@ -7479,7 +7478,7 @@ static void M_DrawEmblemHints(void)
 			if (emblem->hint[0])
 				hint = emblem->hint;
 			else
-				hint = M_GetText("No hint available for this emblem.");
+				hint = M_GetText("No hay pista disponible para este emblema.");
 			hint = V_WordWrap(40, BASEVIDWIDTH-12, 0, hint);
 			//always draw tiny if we have more than NUMHINTS*2, visually more appealing
 			if (local > NUMHINTS)
@@ -7738,7 +7737,7 @@ static void M_DrawSoundTest(void)
 				titl = va("%s - ", curplaying->title);
 		}
 		else
-			titl = "None - ";
+			titl = "Ninguna - ";
 
 		i = V_LevelNameWidth(titl);
 
@@ -8323,7 +8322,7 @@ static void M_DrawLoadGameData(void)
 			y += 1;
 			V_DrawString(x, y,
 				((savetodraw == saveSlotSelected) ? V_YELLOWMAP : 0),
-				"NO FILE");
+				"SIN DATOS");
 			if (savetodraw == saveSlotSelected)
 				V_DrawFill(x, y+9, 80, 1, yellowmap[3]);
 			y += 11;
@@ -8393,7 +8392,7 @@ static void M_DrawLoadGameData(void)
 		y += 1;
 		V_DrawString(x, y,
 			((savetodraw == saveSlotSelected-1) ? V_YELLOWMAP : 0),
-			va("FILE %d", savetodraw+1));
+			va("RANURA %d", savetodraw+1));
 		if (savetodraw == saveSlotSelected-1)
 				V_DrawFill(x, y+9, 80, 1, yellowmap[3]);
 		y += 11;
@@ -8628,8 +8627,8 @@ static void M_DrawLoad(void)
 
 	if (usedCheats)
 	{
-		V_DrawCenteredThinString(BASEVIDWIDTH/2, 184, 0, "\x85WARNING:\x80 Cheats have been activated.");
-		V_DrawCenteredThinString(BASEVIDWIDTH/2, 192, 0, "Progress will not be saved.");
+		V_DrawCenteredThinString(BASEVIDWIDTH/2, 184, 0, "\x85""AVISO:\x80 Se han activado trucos.");
+		V_DrawCenteredThinString(BASEVIDWIDTH/2, 192, 0, "El progreso no se guardar\xE1.");
 	}
 }
 
@@ -9687,7 +9686,7 @@ static void M_DrawLevelStats(void)
 	M_DrawMenuTitle();
 
 	V_DrawString(20, 24, V_YELLOWMAP, "Tiempo total:");
-	V_DrawCenteredString(BASEVIDWIDTH/2, 32, 0, va("%i hours, %i minutes, %i seconds",
+	V_DrawCenteredString(BASEVIDWIDTH/2, 32, 0, va("%i horas, %i minutos, %i segundos",
 	                         G_TicsToHours(data->totalplaytime),
 	                         G_TicsToMinutes(data->totalplaytime, false),
 	                         G_TicsToSeconds(data->totalplaytime)));
@@ -9728,9 +9727,9 @@ static void M_DrawLevelStats(void)
 	V_DrawString(20, 48, 0, "Records combinados:");
 
 	if (mapsunfinished)
-		V_DrawString(20, 56, V_REDMAP, va("(%d unfinished)", mapsunfinished));
+		V_DrawString(20, 56, V_REDMAP, va("(%d sin terminar)", mapsunfinished));
 	else
-		V_DrawString(20, 56, V_GREENMAP, "(complete)");
+		V_DrawString(20, 56, V_GREENMAP, "(completo)");
 
 	V_DrawString(36, 64, 0, va("x %d/%d", M_CountEmblems(data), numemblems+numextraemblems));
 	V_DrawSmallScaledPatch(20, 64, 0, W_CachePatchName("EMBLICON", PU_PATCH));
@@ -11113,8 +11112,8 @@ static void M_Refresh(INT32 choice)
 
 	// Display a little "please wait" message.
 	M_DrawTextBox(52, BASEVIDHEIGHT/2-10, 25, 3);
-	V_DrawCenteredString(BASEVIDWIDTH/2, BASEVIDHEIGHT/2, 0, "Searching for servers...");
-	V_DrawCenteredString(BASEVIDWIDTH/2, (BASEVIDHEIGHT/2)+12, 0, "Please wait.");
+	V_DrawCenteredString(BASEVIDWIDTH/2, BASEVIDHEIGHT/2, 0, "Buscando servidores...");
+	V_DrawCenteredString(BASEVIDWIDTH/2, (BASEVIDHEIGHT/2)+12, 0, "Por favor espera.");
 	I_OsPolling();
 	I_UpdateNoBlit();
 	if (rendermode == render_soft)
@@ -11167,14 +11166,14 @@ static void M_DrawRoomMenu(void)
 	// use generic drawer for cursor, items and title
 	M_DrawGenericMenu();
 
-	V_DrawString(currentMenu->x - 16, currentMenu->y, V_YELLOWMAP, M_GetText("Select a room"));
+	V_DrawString(currentMenu->x - 16, currentMenu->y, V_YELLOWMAP, M_GetText("Selecciona una sala"));
 
 	if (m_waiting_mode == M_NOT_WAITING)
 	{
 		M_DrawTextBox(144, 24, 20, 20);
 
 		if (itemOn == 0)
-			rmotd = M_GetText("Don't connect to the Master Server.");
+			rmotd = M_GetText("No conectar al servidor maestro.");
 		else
 			rmotd = room_list[itemOn-1].motd;
 
@@ -11187,11 +11186,11 @@ static void M_DrawRoomMenu(void)
 		// Display a little "please wait" message.
 		M_DrawTextBox(52, BASEVIDHEIGHT/2-10, 25, 3);
 		if (m_waiting_mode == M_WAITING_VERSION)
-			waiting_message = "Checking for updates...";
+			waiting_message = "Buscando actualizaciones...";
 		else
-			waiting_message = "Fetching room info...";
+			waiting_message = "Obteniendo info de sala...";
 		V_DrawCenteredString(BASEVIDWIDTH/2, BASEVIDHEIGHT/2, 0, waiting_message);
-		V_DrawCenteredString(BASEVIDWIDTH/2, (BASEVIDHEIGHT/2)+12, 0, "Please wait.");
+		V_DrawCenteredString(BASEVIDWIDTH/2, (BASEVIDHEIGHT/2)+12, 0, "Por favor espera.");
 	}
 }
 
@@ -11210,20 +11209,20 @@ static void M_DrawConnectMenu(void)
 	// Room name
 	if (cv_masterserver_room_id.value < 0)
 		V_DrawRightAlignedString(BASEVIDWIDTH - currentMenu->x, currentMenu->y + MP_ConnectMenu[mp_connect_room].alphaKey,
-		                         V_YELLOWMAP, (itemOn == mp_connect_room) ? "<Select to change>" : "<Unlisted Mode>");
+		                         V_YELLOWMAP, (itemOn == mp_connect_room) ? "<Elegir para cambiar>" : "<Modo oculto>");
 	else
 		V_DrawRightAlignedString(BASEVIDWIDTH - currentMenu->x, currentMenu->y + MP_ConnectMenu[mp_connect_room].alphaKey,
 		                         V_YELLOWMAP, room_list[menuRoomIndex].name);
 
 	// Page num
 	V_DrawRightAlignedString(BASEVIDWIDTH - currentMenu->x, currentMenu->y + MP_ConnectMenu[mp_connect_page].alphaKey,
-	                         V_YELLOWMAP, va("%u of %d", serverlistpage+1, numPages));
+	                         V_YELLOWMAP, va("%u de %d", serverlistpage+1, numPages));
 
 	// Horizontal line!
 	V_DrawFill(1, currentMenu->y+40, 318, 1, 0);
 
 	if (serverlistcount <= 0)
-		V_DrawString(currentMenu->x,currentMenu->y+SERVERHEADERHEIGHT, 0, "No servers found");
+		V_DrawString(currentMenu->x,currentMenu->y+SERVERHEADERHEIGHT, 0, "No se encontraron servidores");
 	else
 	for (i = 0; i < min(serverlistcount - serverlistpage * SERVERS_PER_PAGE, SERVERS_PER_PAGE); i++)
 	{
@@ -11237,7 +11236,7 @@ static void M_DrawConnectMenu(void)
 		if (serverlist[slindex].info.modifiedgame)
 			V_DrawSmallString(currentMenu->x+202, S_LINEY(i)+8, globalflags, "\x85" "Mod");
 		if (serverlist[slindex].info.cheatsenabled)
-			V_DrawSmallString(currentMenu->x+222, S_LINEY(i)+8, globalflags, "\x83" "Cheats");
+			V_DrawSmallString(currentMenu->x+222, S_LINEY(i)+8, globalflags, "\x83" "Trucos");
 		if (Net_IsNodeIPv6(serverlist[slindex].node))
 			V_DrawSmallString(currentMenu->x+252, S_LINEY(i)+8, globalflags, "\x84" "IPv6");
 
@@ -11247,12 +11246,12 @@ static void M_DrawConnectMenu(void)
 		gt = serverlist[slindex].info.gametypename;
 
 		V_DrawSmallString(currentMenu->x+46,S_LINEY(i)+8, globalflags,
-		                         va("Players: %02d/%02d", serverlist[slindex].info.numberofplayer, serverlist[slindex].info.maxplayer));
+		                         va("Jug.: %02d/%02d", serverlist[slindex].info.numberofplayer, serverlist[slindex].info.maxplayer));
 
 		if (strlen(gt) > 11)
-			gt = va("Gametype: %.11s...", gt);
+			gt = va("Modo: %.11s...", gt);
 		else
-			gt = va("Gametype: %s", gt);
+			gt = va("Modo: %s", gt);
 
 		V_DrawSmallString(currentMenu->x+112, S_LINEY(i)+8, globalflags, gt);
 
@@ -11267,8 +11266,8 @@ static void M_DrawConnectMenu(void)
 	{
 		// Display a little "please wait" message.
 		M_DrawTextBox(52, BASEVIDHEIGHT/2-10, 25, 3);
-		V_DrawCenteredString(BASEVIDWIDTH/2, BASEVIDHEIGHT/2, 0, "Searching for servers...");
-		V_DrawCenteredString(BASEVIDWIDTH/2, (BASEVIDHEIGHT/2)+12, 0, "Please wait.");
+		V_DrawCenteredString(BASEVIDWIDTH/2, BASEVIDHEIGHT/2, 0, "Buscando servidores...");
+		V_DrawCenteredString(BASEVIDWIDTH/2, (BASEVIDHEIGHT/2)+12, 0, "Por favor espera.");
 	}
 }
 
@@ -11418,7 +11417,7 @@ Check_new_version_thread (int *id)
 			if (m_waiting_mode)
 			{
 				m_waiting_mode = M_NOT_WAITING;
-				MP_RoomMenu[0].text = "<Offline Mode>";
+				MP_RoomMenu[0].text = "<Modo sin conexi\xF3n>";
 			}
 		}
 		I_unlock_mutex(m_menu_mutex);
@@ -11476,8 +11475,8 @@ static void M_RoomMenu(INT32 choice)
 
 	// Display a little "please wait" message.
 	M_DrawTextBox(52, BASEVIDHEIGHT/2-10, 25, 3);
-	V_DrawCenteredString(BASEVIDWIDTH/2, BASEVIDHEIGHT/2, 0, "Fetching room info...");
-	V_DrawCenteredString(BASEVIDWIDTH/2, (BASEVIDHEIGHT/2)+12, 0, "Please wait.");
+	V_DrawCenteredString(BASEVIDWIDTH/2, BASEVIDHEIGHT/2, 0, "Obteniendo info de sala...");
+	V_DrawCenteredString(BASEVIDWIDTH/2, (BASEVIDHEIGHT/2)+12, 0, "Por favor espera.");
 	I_OsPolling();
 	I_UpdateNoBlit();
 	if (rendermode == render_soft)
@@ -11603,10 +11602,10 @@ static void M_DrawServerMenu(void)
 	// Room name
 	if (currentMenu == &MP_ServerDef)
 	{
-		M_DrawLevelPlatterHeader(currentMenu->y - lsheadingheight/2, "Server settings", true, false);
+		M_DrawLevelPlatterHeader(currentMenu->y - lsheadingheight/2, "Ajustes del servidor", true, false);
 		if (cv_masterserver_room_id.value < 0)
 			V_DrawRightAlignedString(BASEVIDWIDTH - currentMenu->x, currentMenu->y + MP_ServerMenu[mp_server_room].alphaKey,
-			                         V_YELLOWMAP, (itemOn == mp_server_room) ? "<Select to change>" : "<Unlisted Mode>");
+			                         V_YELLOWMAP, (itemOn == mp_server_room) ? "<Elegir para cambiar>" : "<Modo oculto>");
 		else
 			V_DrawRightAlignedString(BASEVIDWIDTH - currentMenu->x, currentMenu->y + MP_ServerMenu[mp_server_room].alphaKey,
 			                         V_YELLOWMAP, room_list[menuRoomIndex].name);
@@ -11647,7 +11646,7 @@ static void M_MapChange(INT32 choice)
 
 	if (!M_PrepareLevelPlatter(cv_newgametype.value, (currentMenu == &MPauseDef)))
 	{
-		M_StartMessage(M_GetText("No selectable levels found.\n"),NULL,MM_NOTHING);
+		M_StartMessage(M_GetText("No hay niveles seleccionables.\n"),NULL,MM_NOTHING);
 		return;
 	}
 
@@ -12229,7 +12228,7 @@ static void M_DrawSetupMultiPlayerMenu(void)
 	// draw title (or big pic)
 	M_DrawMenuTitle();
 
-	M_DrawLevelPlatterHeader(y - (lsheadingheight - 12), "Name", true, false);
+	M_DrawLevelPlatterHeader(y - (lsheadingheight - 12), "Nombre", true, false);
 	if (itemOn == 0)
 		cursory = y;
 	y += 11;
@@ -12243,7 +12242,7 @@ static void M_DrawSetupMultiPlayerMenu(void)
 
 	y += 20;
 
-	M_DrawLevelPlatterHeader(y - (lsheadingheight - 12), "Character", true, false);
+	M_DrawLevelPlatterHeader(y - (lsheadingheight - 12), "Personaje", true, false);
 	if (itemOn == 1)
 		cursory = y;
 
@@ -12507,7 +12506,7 @@ colordraw:
 			? 0
 			: V_TRANSLUCENT)
 		| ((itemOn == 3) ? V_YELLOWMAP : 0),
-		"Save as default");
+		"Guardar por defecto");
 	if (itemOn == 3)
 		cursory = y;
 
@@ -13082,16 +13081,16 @@ static void M_EraseDataResponse(INT32 ch)
 
 static void M_EraseData(INT32 choice)
 {
-	const char *eschoice, *esstr = M_GetText("Are you sure you want to erase\n%s?\n\n(Press 'Y' to confirm)\n");
+	const char *eschoice, *esstr = M_GetText("\xBFSeguro que quieres borrar\n%s?\n\n(Pulsa 'Y' para confirmar)\n");
 
 	erasecontext = (UINT8)choice;
 
 	if (choice == 0)
-		eschoice = M_GetText("Record Attack data");
+		eschoice = M_GetText("datos de Contrarreloj");
 	else if (choice == 1)
-		eschoice = M_GetText("Extras data");
+		eschoice = M_GetText("datos de Extras");
 	else
-		eschoice = M_GetText("ALL game data");
+		eschoice = M_GetText("TODOS los datos del juego");
 
 	M_StartMessage(va(esstr, eschoice),M_EraseDataResponse,MM_YESNO);
 }
@@ -13177,11 +13176,11 @@ static void M_DrawJoystick(void)
 void M_SetupJoystickMenu(INT32 choice)
 {
 	INT32 i = 0;
-	const char *joyNA = "Unavailable";
+	const char *joyNA = "No disponible";
 	INT32 n = I_NumJoys();
 	(void)choice;
 
-	strcpy(joystickInfo[i], "None");
+	strcpy(joystickInfo[i], "Ninguno");
 
 	for (i = 1; i <= MAX_JOYSTICKS; i++)
 	{
@@ -13260,10 +13259,10 @@ static void M_AssignJoystick(INT32 choice)
 
 				if (oldstringchoice ==
 					(atoi(cv_usejoystick2.string) > numjoys ? atoi(cv_usejoystick2.string) : cv_usejoystick2.value))
-					M_StartMessage("This gamepad is used by another\n"
-					               "player. Reset the gamepad\n"
-					               "for that player first.\n\n"
-					               "(Press a key)\n", NULL, MM_NOTHING);
+					M_StartMessage("Este gamepad lo usa otro\n"
+					               "jugador. Restablece primero\n"
+					               "el de ese jugador.\n\n"
+					               "(Pulsa una tecla)\n", NULL, MM_NOTHING);
 			}
 		}
 	}
@@ -13290,10 +13289,10 @@ static void M_AssignJoystick(INT32 choice)
 
 				if (oldstringchoice ==
 					(atoi(cv_usejoystick.string) > numjoys ? atoi(cv_usejoystick.string) : cv_usejoystick.value))
-					M_StartMessage("This gamepad is used by another\n"
-					               "player. Reset the gamepad\n"
-					               "for that player first.\n\n"
-					               "(Press a key)\n", NULL, MM_NOTHING);
+					M_StartMessage("Este gamepad lo usa otro\n"
+					               "jugador. Restablece primero\n"
+					               "el de ese jugador.\n\n"
+					               "(Pulsa una tecla)\n", NULL, MM_NOTHING);
 			}
 		}
 	}
@@ -13471,7 +13470,7 @@ static void M_DrawControl(void)
 					strcat (tmp, G_KeyNumToName (keys[0]));
 
 				if (keys[0] != KEY_NULL && keys[1] != KEY_NULL)
-					strcat(tmp," or ");
+					strcat(tmp," o ");
 
 				if (keys[1] != KEY_NULL)
 					strcat (tmp, G_KeyNumToName (keys[1]));
@@ -13568,14 +13567,14 @@ static void M_ChangecontrolResponse(event_t *ev)
 	else if (ch == KEY_PAUSE)
 	{
 		// This buffer assumes a 125-character message plus a 32-character control name (per controltochangetext buffer size)
-		static char tmp[158];
+		static char tmp[220];
 		menu_t *prev = currentMenu->prevMenu;
 
 		if (controltochange == GC_PAUSE)
-			sprintf(tmp, M_GetText("The \x82Pause Key \x80is enabled, but \nit cannot be used to retry runs \nduring Record Attack. \n\nHit another key for\n%s\nESC for Cancel"),
+			sprintf(tmp, M_GetText("La \x82Tecla de Pausa \x80""est\xE1 activa, pero\nno se puede usar para reintentar\nen Contrarreloj.\n\nPulsa otra tecla para\n%s\nESC para Cancelar"),
 				controltochangetext);
 		else
-			sprintf(tmp, M_GetText("The \x82Pause Key \x80is enabled, but \nit is not configurable. \n\nHit another key for\n%s\nESC for Cancel"),
+			sprintf(tmp, M_GetText("La \x82Tecla de Pausa \x80""est\xE1 activa, pero\nno es configurable.\n\nPulsa otra tecla para\n%s\nESC para Cancelar"),
 				controltochangetext);
 
 		M_StartMessage(tmp, M_ChangecontrolResponse, MM_EVENTHANDLER);
@@ -13594,13 +13593,13 @@ static void M_ChangeControl(INT32 choice)
 {
 	// This buffer assumes a 35-character message (per below) plus a max control name limit of 32 chars (per controltochangetext)
 	// If you change the below message, then change the size of this buffer!
-	static char tmp[68];
+	static char tmp[96];
 
 	if (tutorialmode && tutorialgcs) // don't allow control changes if temp control override is active
 		return;
 
 	controltochange = currentMenu->menuitems[choice].alphaKey;
-	sprintf(tmp, M_GetText("Hit the new key for\n%s\nESC for Cancel"),
+	sprintf(tmp, M_GetText("Pulsa la nueva tecla para\n%s\nESC para Cancelar"),
 		currentMenu->menuitems[choice].text);
 	strlcpy(controltochangetext, currentMenu->menuitems[choice].text, 33);
 
@@ -13793,8 +13792,8 @@ static void M_DrawVideoMode(void)
 	// draw title
 	M_DrawMenuTitle();
 
-	V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y, V_YELLOWMAP, "Choose mode, reselect to change default");
-	V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y+8, V_YELLOWMAP, "Press F11 to toggle fullscreen");
+	V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y, V_YELLOWMAP, "Elige modo, pulsa otra vez por defecto");
+	V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y+8, V_YELLOWMAP, "Pulsa F11 para pantalla completa");
 
 	row = 41;
 	col = OP_VideoModeDef.y + 24;
@@ -13819,15 +13818,15 @@ static void M_DrawVideoMode(void)
 		INT32 testtime = (vidm_testingmode/TICRATE) + 1;
 
 		V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y + 116, 0,
-			va("Previewing mode %c%dx%d",
+			va("Probando modo %c%dx%d",
 				(SCR_IsAspectCorrect(vid.width, vid.height)) ? 0x83 : 0x80,
 				vid.width, vid.height));
 		V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y + 138, 0,
-			"Press ENTER again to keep this mode");
+			"Pulsa ENTER para mantener este modo");
 		V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y + 150, 0,
-			va("Wait %d second%s", testtime, (testtime > 1) ? "s" : ""));
+			va("Espera %d segundo%s", testtime, (testtime > 1) ? "s" : ""));
 		V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y + 158, 0,
-			"or press ESC to return");
+			"o pulsa ESC para volver");
 	}
 	else
 	{
@@ -13835,24 +13834,24 @@ static void M_DrawVideoMode(void)
 		V_DrawFill(60, OP_VideoModeDef.y + 114, 200, 20, 159);
 
 		V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y + 100, 0,
-			va("Current mode is %c%dx%d",
+			va("Modo actual: %c%dx%d",
 				(SCR_IsAspectCorrect(vid.width, vid.height)) ? 0x83 : 0x80,
 				vid.width, vid.height));
 		V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y + 116, (cv_fullscreen.value ? 0 : V_TRANSLUCENT),
-			va("Default mode is %c%dx%d",
+			va("Modo predeterminado: %c%dx%d",
 				(SCR_IsAspectCorrect(cv_scr_width.value, cv_scr_height.value)) ? 0x83 : (!(VID_GetModeForSize(cv_scr_width.value, cv_scr_height.value)+1) ? 0x85 : 0x80),
 				cv_scr_width.value, cv_scr_height.value));
 		V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y + 124, (cv_fullscreen.value ? V_TRANSLUCENT : 0),
-			va("Windowed mode is %c%dx%d",
+			va("Modo ventana: %c%dx%d",
 				(SCR_IsAspectCorrect(cv_scr_width_w.value, cv_scr_height_w.value)) ? 0x83 : (!(VID_GetModeForSize(cv_scr_width_w.value, cv_scr_height_w.value)+1) ? 0x85 : 0x80),
 				cv_scr_width_w.value, cv_scr_height_w.value));
 
 		V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y + 138,
-			V_GREENMAP, "Green modes are recommended.");
+			V_GREENMAP, "Los modos verdes son recomendados.");
 		V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y + 146,
-			V_YELLOWMAP, "Other modes may have visual errors.");
+			V_YELLOWMAP, "Otros modos pueden tener errores.");
 		V_DrawCenteredString(BASEVIDWIDTH/2, OP_VideoModeDef.y + 158,
-			V_YELLOWMAP, "Larger modes may have performance issues.");
+			V_YELLOWMAP, "Modos mayores bajan el rendimiento.");
 	}
 
 	// Draw the cursor for the VidMode menu
@@ -14097,7 +14096,7 @@ static void M_DrawScreenshotMenu(void)
 		INT32 y = currentMenu->y+currentMenu->menuitems[op_screenshot_colorprofile].alphaKey*2;
 		if (itemOn == 6)
 			y -= 10;
-		V_DrawRightAlignedString(BASEVIDWIDTH - currentMenu->x, y, V_REDMAP, "Yes");
+		V_DrawRightAlignedString(BASEVIDWIDTH - currentMenu->x, y, V_REDMAP, "S\xED");
 	}
 #endif
 }
@@ -14134,13 +14133,13 @@ static void M_DrawMonitorToggles(void)
 		M_DrawSlider(currentMenu->x + 20, y, cv, (i == itemOn));
 
 		if (!cv->value)
-			V_DrawRightAlignedString(312, y, V_OLDSPACING|((i == itemOn) ? V_YELLOWMAP : 0), "None");
+			V_DrawRightAlignedString(312, y, V_OLDSPACING|((i == itemOn) ? V_YELLOWMAP : 0), "Ninguno");
 		else
 			V_DrawRightAlignedString(312, y, V_OLDSPACING|((i == itemOn) ? V_YELLOWMAP : 0), va("%3d%%", (cv->value*100)/sum));
 	}
 
 	if (cheating)
-		V_DrawCenteredString(BASEVIDWIDTH/2, currentMenu->y, V_REDMAP, "* MODIFIED, CHEATS ENABLED *");
+		V_DrawCenteredString(BASEVIDWIDTH/2, currentMenu->y, V_REDMAP, "* MODIFICADO, TRUCOS ACTIVOS *");
 }
 
 // =========
