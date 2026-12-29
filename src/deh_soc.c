@@ -196,6 +196,18 @@ static const struct leveltr_s levelsubtr_table[] = {
 	{"Special Stage 6", "Etapa Especial 6"},
 	{"Special Stage 7", "Etapa Especial 7"},
 	{"Special Stage 8", "Etapa Especial 8"},
+	{"^1~The Slumber~", "^1~El Letargo~"},
+	{NULL, NULL}
+};
+
+static const struct leveltr_s selectheadingtr_table[] = {
+	{"Bonus Stages",        "Etapas Bonus"},
+	{"Challenge Stages",    "Etapas de Desaf\xEDo"},
+	{"Special Stages",      "Etapas Especiales"},
+	{"MP Special Stages",   "Etapas Especiales MP"},
+	{"NiGHTS Bonus Stages", "Etapas Bonus NiGHTS"},
+	{"Standard",            "Est\xE1ndar"},
+	{"Classic",             "Cl\xE1sico"},
 	{NULL, NULL}
 };
 
@@ -214,6 +226,15 @@ static const char *M_LevelSubTr(const char *s)
 	for (i = 0; levelsubtr_table[i].en; i++)
 		if (!stricmp(s, levelsubtr_table[i].en))
 			return levelsubtr_table[i].es;
+	return s;
+}
+
+static const char *M_SelectHeadingTr(const char *s)
+{
+	size_t i;
+	for (i = 0; selectheadingtr_table[i].en; i++)
+		if (!stricmp(s, selectheadingtr_table[i].en))
+			return selectheadingtr_table[i].es;
 	return s;
 }
 
@@ -1966,7 +1987,7 @@ void readlevelheader(MYFILE *f, INT32 num)
 			// Strings that can be truncated
 			else if (fastcmp(word, "SELECTHEADING"))
 			{
-				deh_strlcpy(mapheaderinfo[num-1]->selectheading, word2,
+				deh_strlcpy(mapheaderinfo[num-1]->selectheading, M_SelectHeadingTr(word2),
 					sizeof(mapheaderinfo[num-1]->selectheading), va("Level header %d: selectheading", num));
 			}
 			else if (fastcmp(word, "SCRIPTNAME"))
