@@ -5181,16 +5181,18 @@ char *G_BuildMapTitle(INT32 mapnum)
 		len += strlen(mapheaderinfo[mapnum-1]->lvlttl);
 		if (!(mapheaderinfo[mapnum-1]->levelflags & LF_NOZONE))
 		{
-			zonetext = M_GetText("Zone");
-			len += strlen(zonetext) + 1;	// ' ' + zonetext
+			zonetext = "Zona";
+			len += strlen(zonetext) + 1;	// zonetext + ' '
 		}
 		if (actnum > 0)
 			len += 1 + 11;			// ' ' + INT32
 
 		title = Z_Malloc(len, PU_STATIC, NULL);
 
-		sprintf(title, "%s", mapheaderinfo[mapnum-1]->lvlttl);
-		if (zonetext) sprintf(title + strlen(title), " %s", zonetext);
+		if (zonetext)
+			sprintf(title, "%s %s", zonetext, mapheaderinfo[mapnum-1]->lvlttl);
+		else
+			sprintf(title, "%s", mapheaderinfo[mapnum-1]->lvlttl);
 		if (actnum > 0) sprintf(title + strlen(title), " %d", actnum);
 	}
 

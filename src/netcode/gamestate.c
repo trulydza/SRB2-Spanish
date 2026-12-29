@@ -198,9 +198,10 @@ void CL_LoadReceivedSavegame(boolean reloading)
 		CONS_Printf(M_GetText("Map is now \"%s"), G_BuildMapName(gamemap));
 		if (strcmp(mapheaderinfo[gamemap-1]->lvlttl, ""))
 		{
-			CONS_Printf(": %s", mapheaderinfo[gamemap-1]->lvlttl);
+			CONS_Printf(": ");
 			if (!(mapheaderinfo[gamemap-1]->levelflags & LF_NOZONE))
-				CONS_Printf(M_GetText(" Zone"));
+				CONS_Printf("Zona ");
+			CONS_Printf("%s", mapheaderinfo[gamemap-1]->lvlttl);
 			if (actnum > 0)
 				CONS_Printf(" %2d", actnum);
 		}

@@ -1411,7 +1411,10 @@ void ST_drawTitleCard(void)
 		lvlttlxpos -= V_LevelActNumWidth(actnum);
 
 	ttlnumxpos = lvlttlxpos + V_LevelNameWidth(lvlttl);
-	zonexpos = ttlnumxpos - V_LevelNameWidth((mapheaderinfo[gamemap-1]->actnum ? "Acto" : "Zona"));
+	if (mapheaderinfo[gamemap-1]->actnum)
+		zonexpos = ttlnumxpos - V_LevelNameWidth("Acto");
+	else
+		zonexpos = lvlttlxpos;
 	ttlnumxpos++;
 
 	if (lvlttlxpos < 0)
@@ -1438,9 +1441,17 @@ void ST_drawTitleCard(void)
 		V_DrawLevelActNum(ttlnumxpos + ttlscroll, 104, V_PERPLAYER, actnum);
 	}
 
-	V_DrawLevelTitle(lvlttlxpos - ttlscroll, 80, V_PERPLAYER, lvlttl);
-	if (!(mapheaderinfo[gamemap-1]->levelflags & LF_NOZONE))
-		V_DrawLevelTitle(zonexpos + ttlscroll, 104, V_PERPLAYER, (mapheaderinfo[gamemap-1]->actnum ? "Acto" : "Zona"));
+	if (!mapheaderinfo[gamemap-1]->actnum && !(mapheaderinfo[gamemap-1]->levelflags & LF_NOZONE))
+	{
+		V_DrawLevelTitle(zonexpos + ttlscroll, 80, V_PERPLAYER, "Zona");
+		V_DrawLevelTitle(lvlttlxpos - ttlscroll, 104, V_PERPLAYER, lvlttl);
+	}
+	else
+	{
+		V_DrawLevelTitle(lvlttlxpos - ttlscroll, 80, V_PERPLAYER, lvlttl);
+		if (!(mapheaderinfo[gamemap-1]->levelflags & LF_NOZONE))
+			V_DrawLevelTitle(zonexpos + ttlscroll, 104, V_PERPLAYER, "Acto");
+	}
 	V_DrawCenteredString(subttlxpos - ttlscroll, 135, V_PERPLAYER|V_ALLOWLOWERCASE, subttl);
 
 	lt_lasttic = lt_ticker;

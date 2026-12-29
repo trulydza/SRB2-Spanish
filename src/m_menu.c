@@ -3956,7 +3956,7 @@ void M_Init(void)
 	quitmsg[QUIT3MSG3] = M_GetText("Por que no vuelves e intentas\nsaltar sobre esa casa para\nver que pasa?\n\n(Pulsa 'Y' para salir)");
 	quitmsg[QUIT3MSG4] = M_GetText("Cada vez que pulsas 'Y', un\ndesarrollador de SRB2 llora...\n\n(Pulsa 'Y' para salir)");
 	quitmsg[QUIT3MSG5] = M_GetText("Volveras a jugar pronto...\n......verdad?\n\n(Pulsa 'Y' para salir)");
-	quitmsg[QUIT3MSG6] = M_GetText("Aww, acaso Egg Rock Zone es\nmuy dificil para ti?\n\n(Pulsa 'Y' para salir)");
+	quitmsg[QUIT3MSG6] = M_GetText("Aww, acaso Zona Egg Rock es\nmuy dif\xED""cil para ti?\n\n(Pulsa 'Y' para salir)");
 
 	/*
 	Well the menu sucks for forcing us to have an item set

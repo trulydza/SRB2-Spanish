@@ -1370,14 +1370,19 @@ void Y_StartIntermission(void)
 			// set up the "got through act" message according to skin name
 			if (stagefailed)
 			{
-				strcpy(data.coop.passed1, mapheaderinfo[gamemap-1]->lvlttl);
-
 				if (mapheaderinfo[gamemap-1]->levelflags & LF_NOZONE)
 				{
-					data.spec.passed2[0] = '\0';
+					strcpy(data.coop.passed1, mapheaderinfo[gamemap-1]->lvlttl);
+					data.coop.passed2[0] = '\0';
+				}
+				else if (!mapheaderinfo[gamemap-1]->actnum)
+				{
+					strcpy(data.coop.passed1, "Zona");
+					strcpy(data.coop.passed2, mapheaderinfo[gamemap-1]->lvlttl);
 				}
 				else
 				{
+					strcpy(data.coop.passed1, mapheaderinfo[gamemap-1]->lvlttl);
 					strcpy(data.coop.passed2, "Zona");
 				}
 			}
@@ -1387,20 +1392,20 @@ void Y_StartIntermission(void)
 				if (strlen(skins[players[consoleplayer].skin]->realname) > 13)
 				{
 					strcpy(data.coop.passed1, "Bien hecho");
-					strcpy(data.coop.passed2, (mapheaderinfo[gamemap-1]->actnum) ? "completo acto" : "zona completa");
+					strcpy(data.coop.passed2, (mapheaderinfo[gamemap-1]->actnum) ? "complet\xF3 acto" : "zona completa");
 				}
 				// long enough that "X GOT" won't fit so use "X PASSED THE ACT"
 				else if (strlen(skins[players[consoleplayer].skin]->realname) > 8)
 				{
 					strcpy(data.coop.passed1, skins[players[consoleplayer].skin]->realname);
-					strcpy(data.coop.passed2, (mapheaderinfo[gamemap-1]->actnum) ? "completo acto" : "zona completa");
+					strcpy(data.coop.passed2, (mapheaderinfo[gamemap-1]->actnum) ? "complet\xF3 acto" : "zona completa");
 				}
 				// length is okay for normal use
 				else
 				{
 					snprintf(data.coop.passed1, sizeof data.coop.passed1, "%s",
 						skins[players[consoleplayer].skin]->realname);
-					strcpy(data.coop.passed2, (mapheaderinfo[gamemap-1]->actnum) ? "completo acto" : "zona completa");
+					strcpy(data.coop.passed2, (mapheaderinfo[gamemap-1]->actnum) ? "complet\xF3 acto" : "zona completa");
 				}
 			}
 
@@ -1423,9 +1428,17 @@ void Y_StartIntermission(void)
 
 			if ((stagefailed) && !(mapheaderinfo[gamemap-1]->levelflags & LF_NOZONE))
 			{
-				// Bit of a hack, offset so that the "Zone" text is right aligned like title cards.
-				data.coop.passedx2 = (data.coop.passedx1 + V_LevelNameWidth(data.coop.passed1)) - V_LevelNameWidth(data.coop.passed2);
-				data.coop.actnumx = data.coop.passedx2 + V_LevelNameWidth(data.coop.passed2) + V_LevelNameWidth(" ");
+				if (mapheaderinfo[gamemap-1]->actnum)
+				{
+					// Bit of a hack, offset so that the "Zone" text is right aligned like title cards.
+					data.coop.passedx2 = (data.coop.passedx1 + V_LevelNameWidth(data.coop.passed1)) - V_LevelNameWidth(data.coop.passed2);
+					data.coop.actnumx = data.coop.passedx2 + V_LevelNameWidth(data.coop.passed2) + V_LevelNameWidth(" ");
+				}
+				else
+				{
+					// Align "Zona" left with the level name, matching titlecards.
+					data.coop.passedx1 = data.coop.passedx2;
+				}
 			}
 
 			break;
