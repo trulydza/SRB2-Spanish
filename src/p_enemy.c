@@ -4226,7 +4226,7 @@ void A_Invincibility(mobj_t *actor)
 		if (mariomode)
 			G_GhostAddColor(GHC_INVINCIBLE);
 		P_PlayJingle(player, (mariomode) ? JT_MINV : JT_INV);
-		strlcpy(S_sfx[sfx_None].caption, "Invincibility", 14);
+		strlcpy(S_sfx[sfx_None].caption, "Invencibilidad", sizeof(S_sfx[sfx_None].caption));
 		S_StartCaption(sfx_None, -1, player->powers[pw_invulnerability]);
 	}
 }
@@ -4261,7 +4261,7 @@ void A_SuperSneakers(mobj_t *actor)
 			S_SpeedMusic(1.4f);
 		else
 			P_PlayJingle(player, JT_SHOES);
-		strlcpy(S_sfx[sfx_None].caption, "Speed shoes", 12);
+		strlcpy(S_sfx[sfx_None].caption, "Zapatos veloces", sizeof(S_sfx[sfx_None].caption));
 		S_StartCaption(sfx_None, -1, player->powers[pw_sneakers]);
 	}
 }

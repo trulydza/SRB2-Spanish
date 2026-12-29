@@ -1480,11 +1480,11 @@ void Command_ObjectPlace_f(void)
 				HU_SetCEchoDuration(10);
 				HU_DoCEcho(va(M_GetText(
 					"\\\\\\\\\\\\\\\\\\\\\\\\\x82"
-					"   Objectplace Controls:   \x80\\\\"
-					"Weapon Next/Prev: Cycle mapthings\\"
-					"            Jump: Float up       \\"
-					"            Spin: Float down     \\"
-					"       Fire Ring: Place object   \\")));
+					"  Controles Objectplace:   \x80\\\\"
+					"Arma Sig/Ant: Cambiar objeto     \\"
+					"      Saltar: Subir              \\"
+					"       Girar: Bajar              \\"
+					"    Disparar: Colocar objeto     \\")));
 			}
 
 			// Save all the player's data.

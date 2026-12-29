@@ -212,11 +212,11 @@ Auditoría completa contra el código fuente real de `SRB2/src/` (v2.2.15, actua
 
 ---
 
-## 7. Opcionales / Baja Prioridad ⚪
+## 7. Opcionales / Baja Prioridad ⚪ *(Closed Captions y Objectplace completados en Lote 24)*
 
-- [ ] **Subtítulos cerrados (Closed Captions):** `sounds.c` tiene **289 captions únicos (482 entradas)** (ej. `"Dying"`, `"Ring loss"`, `"Bubble gasp"`), más 5 dinámicos en `p_enemy.c:4229,4264`, `p_inter.c:310,333` y `p_user.c:1585,1722,1731`. Solo visibles si se activa la opción de accesibilidad.
+- [x] **Subtítulos cerrados (Closed Captions):** `sounds.c` (**482 entradas / 289 únicos**, todos ≤ 31 bytes) + subtítulos dinámicos en `p_enemy.c:4229,4264`, `p_inter.c:310,333` y `p_user.c:1585,1722,1731`.
 - [ ] **Nombres de teclas (`g_input.c:241–557`):** **⚠️ No traducir `keynames[]` directamente** porque rompe la lectura de `config.cfg` y `setcontrol`; requeriría una tabla separada solo para mostrar en el menú.
-- [ ] **Objectplace (`m_cheat.c:1483–1487`):** 5 líneas CEcho de ayuda en modo desarrollador.
+- [x] **Objectplace (`m_cheat.c:1483–1487`):** 5 líneas CEcho de ayuda en modo desarrollador.
 - [ ] **Fallback de skins (`r_skins.c:210,212,889`):** `"Someone"` / `"Super "`.
 - [ ] **Easter egg final (`f_finale.c:2179,2181`):** `"[S] %s: Engage."` / `"[S] Eggman: Abscond."` (`cv_soundtest == 413`).
 - [ ] **Solo consola (`CONS_Printf` / `CONS_Alert`):**
