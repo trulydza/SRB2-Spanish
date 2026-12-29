@@ -1203,6 +1203,44 @@ static void IdentifyVersion(void)
 		//MUSICTEST("patch_music.pk3")
 	}
 #endif
+
+	// Spanish Recomp: Cargar automaticamente el addon grafico si esta presente
+	{
+		static const char *const gfxrelpaths[2] = {
+			"srb2_spanish_gfx.pk3",
+			"addons" PATHSEP "srb2_spanish_gfx.pk3"
+		};
+		size_t gfxi;
+		boolean gfxloaded = false;
+
+		for (gfxi = 0; gfxi < 2 && !gfxloaded; gfxi++)
+		{
+			char gfxpath[MAX_WADPATH];
+			FILE *gfxf;
+
+			snprintf(gfxpath, sizeof(gfxpath), pandf, srb2waddir, gfxrelpaths[gfxi]);
+			gfxf = fopen(gfxpath, "rb");
+			if (gfxf)
+			{
+				fclose(gfxf);
+				CONS_Printf("Loading Spanish graphics addon: %s\n", gfxpath);
+				D_AddFile(&startupwadfiles, gfxpath);
+				gfxloaded = true;
+			}
+		}
+
+		for (gfxi = 0; gfxi < 2 && !gfxloaded; gfxi++)
+		{
+			FILE *gfxf = fopen(gfxrelpaths[gfxi], "rb");
+			if (gfxf)
+			{
+				fclose(gfxf);
+				CONS_Printf("Loading Spanish graphics addon: %s\n", gfxrelpaths[gfxi]);
+				D_AddFile(&startupwadfiles, gfxrelpaths[gfxi]);
+				gfxloaded = true;
+			}
+		}
+	}
 }
 
 static void
